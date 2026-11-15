@@ -14,6 +14,7 @@ import { setLastRead, markAllRead } from '@/lib/lastRead';
 import { scrollToPost } from '@/lib/scroll';
 import { beginLiveVisit } from '@/lib/liveVisit';
 import { prepareReturnScroll } from '@/lib/returnScroll';
+import PushNotifications from './PushNotifications';
 
 const POLL_INTERVAL = 45_000;
 const SESSION_CHECK_INTERVAL = 5 * 60_000; // 5 minutes
@@ -215,6 +216,7 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
       <UnreadBanner count={unreadCount} order={order} onJump={handleJump} onMarkRead={handleMarkRead} />
 
       <main className="max-w-[640px] mx-auto px-4 py-6 pb-12">
+        <PushNotifications rootUri={rootUri} live={!coverageEnded} />
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
           <div
             className="flex items-center gap-3 text-[11px] text-chw-tertiary font-mono"

@@ -55,6 +55,7 @@ export async function snapshotSession(session: ActiveSession): Promise<string> {
 
   await setArchivePosts(slug, posts);
   await appendArchiveEntry({
+    rootUri: session.rootUri,
     slug,
     label: generateLabel(rootPostDate),
     startedAt: range?.first ?? session.startedAt,
