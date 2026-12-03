@@ -18,8 +18,8 @@ const subscription = {
   keys: { p256dh: generateVAPIDKeys().publicKey, auth: Buffer.alloc(16, 1).toString('base64url') },
 };
 
-function request(method: string, body: unknown, headers: Record<string, string> = {}) {
-  return new NextRequest('https://example.com/api/push', {
+function request(method: string, body: unknown, headers: Record<string, string> = {}, url = 'https://example.com/api/push') {
+  return new NextRequest(url, {
     method,
     headers: { Origin: 'https://example.com', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...headers },
     ...(method !== 'GET' ? { body: JSON.stringify(body) } : {}),
@@ -29,6 +29,7 @@ function request(method: string, body: unknown, headers: Record<string, string> 
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv('VERCEL', '');
+  vi.stubEnv('PUSH_TRUSTED_ORIGIN', '');
   vi.stubEnv('VAPID_PUBLIC_KEY', 'A'.repeat(87));
   vi.stubEnv('VAPID_PRIVATE_KEY', 'A'.repeat(43));
   vi.stubEnv('VAPID_SUBJECT', 'mailto:test@example.com');
@@ -52,6 +53,32 @@ describe('anonymous device subscription API', () => {
     expect((await POST(request('POST', { rootUri, subscription }, { Origin: 'https://evil.example' }))).status).toBe(403);
     expect((await POST(request('POST', { rootUri, subscription }, { Authorization: '' }))).status).toBe(401);
     expect(saveSubscription).not.toHaveBeenCalled();
+  });
+
+  it('uses the configured HTTPS origin for subscriptions behind a proxy', async () => {
+    const origin = 'https://phone-test.example.ts.net:48443';
+    const upstream = 'http://localhost:48365/api/push';
+    vi.stubEnv('PUSH_TRUSTED_ORIGIN', origin);
+
+    expect((await POST(request('POST', { rootUri, subscription }, { Origin: origin }, upstream))).status).toBe(200);
+    expect((await DELETE(request('DELETE', { rootUri }, { Origin: origin }, upstream))).status).toBe(200);
+    expect(removeSubscription).toHaveBeenCalledExactlyOnceWith(rootUri, `hash-${token}`);
+  });
+
+  it('rejects the upstream and spoofed forwarded origins when a proxy origin is configured', async () => {
+    const origin = 'https://phone-test.example.ts.net:48443';
+    const upstream = 'http://localhost:48365/api/push';
+    vi.stubEnv('PUSH_TRUSTED_ORIGIN', origin);
+
+    for (const rejectedOrigin of ['http://localhost:48365', 'https://phone-test.example.ts.net', 'https://other.example', 'null']) {
+      const req = request('DELETE', { rootUri }, {
+        Origin: rejectedOrigin,
+        'X-Forwarded-Host': 'other.example',
+        'X-Forwarded-Proto': 'https',
+      }, upstream);
+      expect((await DELETE(req)).status).toBe(403);
+    }
+    expect(removeSubscription).not.toHaveBeenCalled();
   });
 
   it('rejects arbitrary push destinations without saving them', async () => {

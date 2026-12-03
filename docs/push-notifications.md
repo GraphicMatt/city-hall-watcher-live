@@ -35,8 +35,11 @@ so reindexing an old post cannot trigger an alert.
 For local development, the existing JSON storage fallback persists subscriptions
 in `.kv-store.json`. Never commit that file: browser endpoints and encryption
 material are private. Local cron is manual; invoke `/api/cron/push` using your
-local cron secret while testing. Use HTTPS/tunneling and `ALLOWED_DEV_ORIGINS`
-when testing on a real phone.
+local cron secret while testing. Use HTTPS when testing on a real phone. If a
+reverse proxy such as Tailscale Serve gives Next.js a different origin, set
+`PUSH_TRUSTED_ORIGIN` to the exact origin the phone opens, such as
+`https://device.example.ts.net:48443`. Also set `ALLOWED_DEV_ORIGINS` to the
+proxy hostname when using `next dev`.
 
 ## Implementation
 

@@ -28,7 +28,10 @@ export async function GET(request: NextRequest) {
 }
 
 async function mutation<T>(request: NextRequest, schema: z.ZodType<T>): Promise<{ device: string; data: T } | NextResponse> {
-  if (request.headers.get('origin') !== request.nextUrl.origin) return json({ error: 'Invalid origin' }, 403);
+  // A TLS-terminating proxy can leave Next.js with the upstream origin.
+  const expectedOrigin = process.env.PUSH_TRUSTED_ORIGIN?.trim() || request.nextUrl.origin;
+  const origin = request.headers.get('origin');
+  if (origin === 'null' || origin !== expectedOrigin) return json({ error: 'Invalid origin' }, 403);
   const device = identify(request);
   if (!device) return json({ error: 'Invalid device token' }, 401);
   const address = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';

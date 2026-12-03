@@ -24,6 +24,7 @@ Put them in `.env.local` in the project root. That file is gitignored.
 | `VAPID_PUBLIC_KEY` | Web Push public application key, returned to browsers by `/api/push`. Generate with `npx web-push generate-vapid-keys --json`. |
 | `VAPID_PRIVATE_KEY` | Matching private application key. Server-side only; keep stable across deploys. |
 | `VAPID_SUBJECT` | A real `mailto:` contact or HTTPS contact URL for the push service operator. |
+| `PUSH_TRUSTED_ORIGIN` | Optional exact browser-facing origin for push API mutations behind a reverse proxy. Include the scheme and any non-default port, with no path or trailing slash. Defaults to the request origin reported by Next.js. |
 
 Push opt-ins are disabled until all three VAPID variables are present. On
 Vercel, durable KV configuration is also required. See

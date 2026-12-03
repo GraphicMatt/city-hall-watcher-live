@@ -1,16 +1,24 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import PushNotifications from './PushNotifications';
 
 const rootUri = 'at://did:plc:author/app.bsky.feed.post/root';
 const publicKey = 'A'.repeat(87);
 const permission = vi.fn();
+const getSubscription = vi.fn();
 const nativeUnsubscribe = vi.fn();
 const nativeSubscribe = vi.fn();
 const browserSubscription = { toJSON: () => ({ endpoint: 'https://fcm.googleapis.com/push/token', keys: { auth: 'auth', p256dh: 'key' } }), unsubscribe: nativeUnsubscribe };
 const requests = vi.fn<typeof fetch>();
+const removalRequests = () => requests.mock.calls.filter(([, init]) => init?.method === 'DELETE');
+
+function serverSubscribed(state: NotificationPermission, currentSubscription: typeof browserSubscription | null) {
+  vi.stubGlobal('Notification', { permission: state, requestPermission: permission });
+  getSubscription.mockResolvedValue(currentSubscription);
+  requests.mockResolvedValueOnce(Response.json({ publicKey, subscribed: true }));
+}
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -19,16 +27,16 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', Reflect.get(globalThis, 'jsdom').window.localStorage);
   localStorage.clear();
   permission.mockResolvedValue('granted');
+  getSubscription.mockResolvedValue(null);
   nativeSubscribe.mockResolvedValue(browserSubscription);
-  vi.stubGlobal('Notification', { requestPermission: permission });
+  vi.stubGlobal('Notification', { permission: 'default', requestPermission: permission });
   vi.stubGlobal('PushManager', class {});
   vi.stubGlobal('isSecureContext', true);
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
+  const registration = { pushManager: { getSubscription, subscribe: nativeSubscribe } };
   Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: {
-    register: vi.fn().mockResolvedValue({}),
-    ready: Promise.resolve({ pushManager: {
-      getSubscription: vi.fn().mockResolvedValue(null), subscribe: nativeSubscribe,
-    } }),
+    register: vi.fn().mockResolvedValue(registration),
+    ready: Promise.resolve(registration),
   } });
   vi.spyOn(document, 'hasFocus').mockReturnValue(false);
   requests.mockImplementation(async (_url, init) => new Response(JSON.stringify(
@@ -102,5 +110,96 @@ describe('notification controls', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Notify me' }));
     expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'This thread is not currently live');
     expect(screen.getByRole('button', { name: 'Notify me' }).getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('shows revoked permission as blocked while removal is pending and retries after failure', async () => {
+    serverSubscribed('denied', browserSubscription);
+    let finishRemoval!: (response: Response) => void;
+    requests.mockReturnValueOnce(new Promise(resolve => { finishRemoval = resolve; }));
+    const { unmount } = render(<PushNotifications rootUri={rootUri} />);
+
+    const toggle = await screen.findByRole('button', { name: 'Notify me' });
+    expect(toggle.hasAttribute('disabled')).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByText(/Notifications are blocked for this site/)).toBeTruthy();
+    expect(JSON.parse(String(removalRequests()[0]?.[1]?.body))).toEqual({ rootUri });
+
+    await act(async () => { finishRemoval(new Response(null, { status: 500 })); });
+    expect(screen.getByText(/Notifications are blocked for this site/)).toBeTruthy();
+    unmount();
+
+    serverSubscribed('denied', browserSubscription);
+    render(<PushNotifications rootUri={rootUri} />);
+    await waitFor(() => expect(removalRequests()).toHaveLength(2));
+  });
+
+  it('cleans up a server subscription after permission is reset', async () => {
+    serverSubscribed('default', browserSubscription);
+    render(<PushNotifications rootUri={rootUri} />);
+    const toggle = await screen.findByRole('button', { name: 'Notify me' });
+    expect(toggle.hasAttribute('disabled')).toBe(false);
+    expect(removalRequests()).toHaveLength(1);
+  });
+
+  it('waits for cleanup of a missing browser subscription before saving a fresh opt-in', async () => {
+    serverSubscribed('granted', null);
+    let finishRemoval!: (response: Response) => void;
+    requests.mockReturnValueOnce(new Promise(resolve => { finishRemoval = resolve; }));
+    render(<PushNotifications rootUri={rootUri} />);
+    const toggle = await screen.findByRole('button', { name: 'Notify me' });
+    await act(async () => { fireEvent.click(toggle); });
+    expect(permission).toHaveBeenCalledOnce();
+    expect(requests.mock.calls.some(([, init]) => init?.method === 'POST')).toBe(false);
+
+    await act(async () => { finishRemoval(Response.json({ subscribed: false })); });
+    await screen.findByRole('button', { name: 'Notifications on — turn off' });
+    expect(removalRequests()).toHaveLength(1);
+    expect(nativeSubscribe).toHaveBeenCalledOnce();
+  });
+
+  it('keeps a healthy browser and server subscription on', async () => {
+    serverSubscribed('granted', browserSubscription);
+    render(<PushNotifications rootUri={rootUri} />);
+    await screen.findByRole('button', { name: 'Notifications on — turn off' });
+    expect(removalRequests()).toHaveLength(0);
+    expect(permission).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['denied', /Notifications are blocked for this site/],
+    ['default', /Notifications are off. Check your device/],
+  ] as const)('reconciles %s permission when the app returns to the foreground', async (state, guidance) => {
+    serverSubscribed('granted', browserSubscription);
+    render(<PushNotifications rootUri={rootUri} />);
+    await screen.findByRole('button', { name: 'Notifications on — turn off' });
+
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    await act(async () => { fireEvent(document, new Event('visibilitychange')); });
+    expect(requests.mock.calls.filter(([, init]) => !init?.method)).toHaveLength(1);
+
+    vi.stubGlobal('Notification', { permission: state, requestPermission: permission });
+    visibility.mockReturnValue('visible');
+    fireEvent(document, new Event('visibilitychange'));
+    await screen.findByRole('button', { name: 'Notify me' });
+    expect(screen.getByText(guidance)).toBeTruthy();
+    expect(removalRequests()).toHaveLength(1);
+    expect(permission).not.toHaveBeenCalled();
+  });
+
+  it('shows the browser state while networking resumes and retries failed cleanup without another settings read', async () => {
+    serverSubscribed('granted', browserSubscription);
+    render(<PushNotifications rootUri={rootUri} live={false} />);
+    await screen.findByRole('button', { name: 'Notifications on — turn off' });
+
+    vi.stubGlobal('Notification', { permission: 'denied', requestPermission: permission });
+    requests.mockRejectedValueOnce(new TypeError('Load failed'));
+    requests.mockResolvedValueOnce(Response.json({ subscribed: false }));
+    fireEvent(document, new Event('visibilitychange'));
+
+    expect(await screen.findByText(/Notifications are blocked for this site/)).toBeTruthy();
+    expect(removalRequests()).toHaveLength(1);
+    await waitFor(() => expect(removalRequests()).toHaveLength(2));
+    expect(requests.mock.calls.filter(([, init]) => !init?.method)).toHaveLength(1);
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });
