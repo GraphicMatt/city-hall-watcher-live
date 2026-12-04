@@ -59,3 +59,31 @@ it('releases its lease after feed failures', async () => {
   expect((await GET(request())).status).toBe(503);
   expect(releaseLease).toHaveBeenCalledTimes(1);
 });
+
+it('logs an idle run so healthy polls are visible', async () => {
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.mocked(getActiveSession).mockResolvedValue(null);
+  await GET(request());
+  expect(log).toHaveBeenCalledWith('[push-cron] 200 action=not-live');
+});
+
+it('logs delivery counts after a poll', async () => {
+  const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.mocked(deliverThreadUpdates).mockResolvedValue({ sent: 2, removed: 1, failed: 0, complete: true });
+  await GET(request());
+  expect(log).toHaveBeenCalledWith('[push-cron] 200 action=polled posts=0 sent=2 removed=1 failed=0 complete=true');
+});
+
+it('logs the cause of a failed poll without returning it', async () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  vi.mocked(fetchThreadPosts).mockRejectedValueOnce(new Error('feed unavailable'));
+  const response = await GET(request());
+  expect(error).toHaveBeenCalledWith('[push-cron] 503 action=failed cause="feed unavailable"');
+  expect(JSON.stringify(await response.json())).not.toContain('feed unavailable');
+});
+
+it('logs rejected callers without the supplied credentials', async () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+  await GET(request('Bearer wrong-secret'));
+  expect(error).toHaveBeenCalledWith('[push-cron] 401 action=unauthorized');
+});
