@@ -2,7 +2,6 @@ import { notFound, redirect } from 'next/navigation';
 import { getActiveSession, getArchiveIndex } from '@/lib/kv';
 import { threadId } from '@/lib/push/store';
 import SiteHeader from '@/components/SiteHeader';
-import PushNotifications from '@/components/PushNotifications';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +23,6 @@ export default async function ThreadPage({ params, searchParams }: {
     return <>
       <SiteHeader />
       <main className="max-w-[640px] mx-auto px-4 py-6">
-        <PushNotifications rootUri={session.rootUri} live={false} />
         <p>Coverage has ended. The archive will be available shortly.</p>
       </main>
     </>;
