@@ -216,7 +216,8 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
       <UnreadBanner count={unreadCount} order={order} onJump={handleJump} onMarkRead={handleMarkRead} />
 
       <main className="max-w-[640px] mx-auto px-4 py-6 pb-12">
-        <PushNotifications rootUri={rootUri} live={!coverageEnded} />
+        {/* Notifications are only offered while the thread is live. */}
+        {!coverageEnded && <PushNotifications rootUri={rootUri} />}
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
           <div
             className="flex items-center gap-3 text-[11px] text-chw-tertiary font-mono"

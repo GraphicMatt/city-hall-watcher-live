@@ -242,15 +242,22 @@ export default function PushNotifications({ rootUri, live = true }: { rootUri: s
 
   return (
     <div className="border border-border rounded-xl bg-card px-4 py-3 mb-4">
-      <button
-        type="button" aria-pressed={settings.subscribed}
-        disabled={busy || (!settings.subscribed && !canEnable)}
-        onClick={toggle}
-        className="text-sm font-semibold text-chw-text disabled:opacity-50 enabled:cursor-pointer hover:underline"
-      >
-        {busy ? 'Updating…' : settings.subscribed ? 'Notifications on — turn off' : 'Notify me'}
-      </button>
+      <div className="flex items-center gap-2">
+        <button
+          type="button" aria-pressed={settings.subscribed}
+          disabled={busy || (!settings.subscribed && !canEnable)}
+          onClick={toggle}
+          className="text-sm font-semibold text-chw-text disabled:opacity-50 enabled:cursor-pointer hover:underline"
+        >
+          {busy ? 'Updating…' : settings.subscribed ? 'Notifications on — turn off' : 'Notify me'}
+        </button>
+        <span className="text-[10px] font-mono uppercase tracking-wide text-chw-tertiary border border-border rounded px-1.5 py-px">Beta</span>
+      </div>
       <p className="text-xs text-chw-secondary mt-1">{explanation}</p>
+      <p className="text-xs text-chw-tertiary mt-1">
+        Notifications are new. If they don’t work on your phone, especially on Android,{' '}
+        <a href="https://bsky.app/profile/graphicmatt.com" className="underline hover:text-chw-text" target="_blank" rel="noopener noreferrer">let Matt know on Bluesky</a>.
+      </p>
       {error && <p className="text-xs text-chw-secondary mt-2" role="alert">{error}</p>}
     </div>
   );

@@ -11,6 +11,38 @@ consumed, not queued for a catch-up alert. Subscribing does not alert for old
 posts. The sender prefers Bluesky's publication timestamp to its indexing time,
 so reindexing an old post cannot trigger an alert.
 
+## Status: beta
+
+Notifications launched as a beta. The widget shows a **Beta** label and asks
+readers to report problems on Bluesky.
+
+- **Tested on real devices:** desktop Safari and Chrome on macOS, and an
+  installed iPhone web app.
+- **Not yet tested on a real device:** Android. Chrome on Android uses the same
+  push service as desktop Chrome, so server-side delivery is covered. Device
+  behaviour (notification replacement, delays under battery saving) is not.
+
+The **Notify me** box appears only while a thread is live. Archive pages, the
+"coverage has ended" page and the live page after coverage ends don't show it,
+because an ended thread sends nothing. Notification taps still work there,
+because the service worker is installed from the live page.
+
+## Planned: subscription expiry
+
+Subscriptions don't expire yet, so an ended thread's subscriptions stay in KV
+indefinitely. They send nothing, because only the live thread is polled. The
+plan:
+
+- When a thread is archived, give its subscription hash a 7-day TTL. Every
+  archive path goes through `snapshotSession()`, so start the clock there.
+- When the same thread goes live again (`POST /api/session`), remove the TTL so
+  an accidentally archived thread can restart without readers re-subscribing.
+  Going live on a different thread should also start the clock for the thread
+  it replaces, since that overwrites the old session without archiving it.
+- Add matching expiry support to the `.kv-store.json` fallback.
+- Restarting a thread more than 7 days after archiving requires readers to
+  subscribe again.
+
 ## Setup
 
 1. Run `npm ci` and `npx web-push generate-vapid-keys --json`. Generate keys once
@@ -90,7 +122,7 @@ clicks. The current upstream `LivePoller` and `ArchiveViewer` have existing
 `react-hooks/set-state-in-effect` lint errors, independently reproducible from
 the base commit.
 
-Before enabling production, verify on an actual Android device and installed
+Before leaving beta, verify on an actual Android device and installed
 iPhone app:
 
 1. Enable notifications midway through a live thread: old posts stay silent.

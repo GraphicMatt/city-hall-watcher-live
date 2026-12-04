@@ -202,4 +202,11 @@ describe('notification controls', () => {
     expect(requests.mock.calls.filter(([, init]) => !init?.method)).toHaveLength(1);
     expect(screen.queryByRole('alert')).toBeNull();
   });
+
+  it('labels the feature as a beta and links to feedback', async () => {
+    render(<PushNotifications rootUri={rootUri} />);
+    await screen.findByRole('button', { name: 'Notify me' });
+    expect(screen.getByText('Beta')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'let Matt know on Bluesky' }).getAttribute('href')).toBe('https://bsky.app/profile/graphicmatt.com');
+  });
 });
