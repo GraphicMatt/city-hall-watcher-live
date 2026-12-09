@@ -1,8 +1,8 @@
-// Scrolls to the post with the given URI, then re-corrects the scroll
-// position as any not-yet-loaded images above it finish loading and shift
-// the layout. Without this, clicking "X new posts" while images are still
-// loading can leave the target post scrolled out of view once those images
-// pop in and push everything below them down the page.
+const NAVIGATION_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+
+// Correct the jump only when an image above the target shifts its document
+// position. Lazy images with reserved space can fire load during a smooth
+// scroll, and an unnecessary correction can disrupt that scroll on iOS Safari.
 export function scrollToPost(uri: string, options: {
   block?: ScrollLogicalPosition;
   behavior?: ScrollBehavior;
@@ -37,11 +37,9 @@ export function scrollToPost(uri: string, options: {
     }
   }
 
+  let lastDocY = targetEl.getBoundingClientRect().top + window.scrollY;
   scroll(options.behavior ?? 'smooth');
 
-  // Re-correct for images above the target that load after the initial
-  // scroll. Use an instant (non-smooth) re-scroll so corrections don't fight
-  // the in-flight smooth scroll or cause visible jank.
   // An <img> is "above" the target if the target follows it in document order.
   const isAbove = (img: Element) =>
     Boolean(img.compareDocumentPosition(targetEl) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -52,24 +50,40 @@ export function scrollToPost(uri: string, options: {
   if (!imagesAbove.length) return () => {};
 
   let pending = imagesAbove.length;
-  const correct = () => {
+  function correct() {
     pending -= 1;
-    scroll('auto');
+    const nextDocY = targetEl.getBoundingClientRect().top + window.scrollY;
+    if (Math.abs(nextDocY - lastDocY) > 1) {
+      lastDocY = nextDocY;
+      scroll('auto');
+    }
     if (pending <= 0) cleanup();
-  };
+  }
 
-  const cleanup = () => {
+  function cleanup() {
     imagesAbove.forEach(img => {
       img.removeEventListener('load', correct);
       img.removeEventListener('error', correct);
     });
+    window.removeEventListener('wheel', cleanup);
+    window.removeEventListener('touchmove', cleanup);
+    window.removeEventListener('pointerdown', cleanup);
+    window.removeEventListener('keydown', onKeydown);
     clearTimeout(timeout);
-  };
+  }
+
+  function onKeydown(event: KeyboardEvent) {
+    if (NAVIGATION_KEYS.has(event.key)) cleanup();
+  }
 
   imagesAbove.forEach(img => {
     img.addEventListener('load', correct, { once: true });
     img.addEventListener('error', correct, { once: true });
   });
+  window.addEventListener('wheel', cleanup, { passive: true });
+  window.addEventListener('touchmove', cleanup, { passive: true });
+  window.addEventListener('pointerdown', cleanup, { passive: true });
+  window.addEventListener('keydown', onKeydown);
 
   // Safety net in case some images never fire load/error.
   const timeout = setTimeout(cleanup, 4000);
