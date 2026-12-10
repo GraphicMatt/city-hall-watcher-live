@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import LivePoller from './LivePoller';
+import ArchiveViewer from './ArchiveViewer';
 import PostList from './PostList';
 import { fetchThreadPosts } from '@/lib/bluesky';
 import type { BlueskyPost } from '@/lib/bluesky';
@@ -19,6 +20,7 @@ function post(id: number): BlueskyPost {
   return {
     uri: `at://did:plc:author/app.bsky.feed.post/post${id}`, cid: `cid${id}`,
     author: { did: 'did:plc:author', handle: 'author' },
+    likeCount: id, repostCount: 4 - id,
     record: { text: `Coverage update ${id}` }, indexedAt: `2026-11-15T10:0${id}:00.000Z`,
   };
 }
@@ -84,6 +86,40 @@ it('marks every currently loaded post read immediately on explicit Mark read', a
   expect(getLastRead(rootUri)).toBe(post(3).indexedAt);
   expect(document.querySelectorAll('.post-card-read')).toHaveLength(3);
   expect(screen.queryByRole('button', { name: 'Mark read' })).toBeNull();
+});
+
+it.each(['live', 'archive'])('jumps to the first displayed unread post on the %s feed', async (feed) => {
+  const readKey = feed === 'live' ? rootUri : 'meeting-archive';
+  setLastRead(readKey, post(1).indexedAt);
+  if (feed === 'live') {
+    await open();
+  } else {
+    render(<ArchiveViewer posts={posts} label="Meeting" postCount={posts.length} slug={readKey} />);
+  }
+
+  const sort = screen.getByRole('combobox');
+  const scroll = vi.mocked(Element.prototype.scrollIntoView);
+  for (const [order, id, markerSelector] of [
+    ['newest', 3, null],
+    ['oldest', 2, '[data-unread-marker]'],
+    ['most-liked', 3, null],
+    ['most-reposted', 2, null],
+  ] as const) {
+    fireEvent.change(sort, { target: { value: order } });
+    scroll.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Jump to 2 new posts' }));
+    const wrapper = document.getElementById(`post-post${id}`)!;
+    const target = markerSelector ? wrapper.querySelector(markerSelector) : wrapper;
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({ behavior: 'smooth', block: 'start' });
+    expect(scroll.mock.instances[0]).toBe(target);
+  }
+
+  scroll.mockClear();
+  fireEvent.click(screen.getByRole('button', { name: 'Mark read' }));
+  expect(scroll).not.toHaveBeenCalled();
+  expect(screen.queryByRole('button', { name: /new posts/ })).toBeNull();
+  expect(screen.getByRole('status', { name: 'Read status' }).textContent).toBe('All posts read');
+  expect(getLastRead(readKey)).toBe(post(3).indexedAt);
 });
 
 it('does not move the reader or fade new posts when later polls add posts', async () => {

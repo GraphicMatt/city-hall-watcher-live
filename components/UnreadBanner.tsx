@@ -1,36 +1,61 @@
 'use client';
 
-import type { SortOrder } from './PostList';
+import { useEffect, useRef, useState } from 'react';
+import { scrollToPost } from '@/lib/scroll';
 
 interface UnreadBannerProps {
   count: number;
-  order: SortOrder;
-  onJump: () => void;
+  targetUri?: string;
   onMarkRead: () => void;
 }
 
-export default function UnreadBanner({ count, order, onJump, onMarkRead }: UnreadBannerProps) {
-  if (count === 0) return null;
+export default function UnreadBanner({ count, targetUri, onMarkRead }: UnreadBannerProps) {
+  const [markedRead, setMarkedRead] = useState(false);
+  const stopScroll = useRef<(() => void) | undefined>(undefined);
 
-  const arrow = order === 'newest' ? '↑' : order === 'oldest' ? '↓' : '';
+  useEffect(() => () => stopScroll.current?.(), [targetUri]);
+
+  if (!targetUri && !markedRead) return null;
+
+  function handleJump(uri: string) {
+    stopScroll.current?.();
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const header = document.querySelector('header');
+    stopScroll.current = scrollToPost(uri, {
+      block: 'start',
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      topOffset: (header?.offsetHeight ?? 0) + 16,
+    });
+  }
 
   return (
-    <div className="fixed top-[52px] left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-      <div
-        className="flex items-center gap-2 bg-brand-blue text-white text-[11px] font-mono font-medium px-4 py-2 rounded-full shadow-lg pointer-events-auto"
-        style={{ fontFamily: 'var(--font-plex)' }}
-      >
-        <button onClick={onJump} className="hover:underline whitespace-nowrap tracking-wide">
-          {arrow && `${arrow} `}{count} new {count === 1 ? 'post' : 'posts'}
-        </button>
-        <span className="opacity-40">·</span>
-        <button
-          onClick={onMarkRead}
-          className="opacity-60 hover:opacity-100 transition-opacity whitespace-nowrap"
-        >
-          Mark read
-        </button>
-      </div>
+    <div className="flex items-center gap-2 rounded-xl border border-border bg-bg-pale-blue p-2 text-sm font-semibold">
+      {targetUri ? (
+        <>
+          <button
+            type="button"
+            className="min-h-[44px] flex-1 cursor-pointer rounded-lg bg-brand-blue px-3 py-2 text-white hover:bg-deep-blue"
+            onClick={() => handleJump(targetUri)}
+          >
+            Jump to {count} new {count === 1 ? 'post' : 'posts'}
+          </button>
+          <button
+            type="button"
+            className="min-h-[44px] shrink-0 cursor-pointer rounded-lg border border-card-border bg-card px-3 py-2 text-chw-text hover:bg-bg-secondary"
+            onClick={() => {
+              stopScroll.current?.();
+              onMarkRead();
+              setMarkedRead(true);
+            }}
+          >
+            Mark read
+          </button>
+        </>
+      ) : (
+        <div role="status" aria-label="Read status" className="flex min-h-[44px] items-center px-3 text-chw-text">
+          All posts read
+        </div>
+      )}
     </div>
   );
 }

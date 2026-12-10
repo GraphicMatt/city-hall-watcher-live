@@ -1,5 +1,5 @@
 export const READ_DELAY_MS = 3_000;
-// Keep the observed start of a post below the sticky header and unread banner.
+// Keep the observed start of a post clear of the sticky header.
 export const LIVE_SCROLL_OFFSET = 96;
 
 export function observeLivePostStarts(container: HTMLElement, onSeen: (indexedAt: string) => void): () => void {

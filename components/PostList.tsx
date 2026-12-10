@@ -4,6 +4,7 @@ import { useRef, useEffect, useMemo } from 'react';
 import type { BlueskyPost, SessionBreak, VideoSegment } from '@/lib/bluesky';
 import { detectBreak } from '@/lib/bluesky';
 import PostCard from './PostCard';
+import UnreadBanner from './UnreadBanner';
 import { observeLivePostStarts } from '@/lib/postVisibility';
 
 export type SortOrder = 'newest' | 'oldest' | 'most-liked' | 'most-reposted';
@@ -14,7 +15,8 @@ interface PostListProps {
   order: SortOrder;
   slug?: string;
   videoSegments?: VideoSegment[];
-  firstUnreadUri?: string | null;
+  unreadSince?: string | null;
+  onMarkRead?: () => void;
   onPostSeen?: (indexedAt: string) => void;
   liveReadTracking?: boolean;
   fadedThrough?: string | null;
@@ -26,7 +28,8 @@ export default function PostList({
   order,
   slug,
   videoSegments,
-  firstUnreadUri,
+  unreadSince,
+  onMarkRead,
   onPostSeen,
   liveReadTracking = false,
   fadedThrough,
@@ -43,6 +46,8 @@ export default function PostList({
     if (order === 'most-reposted') return arr.sort((a, b) => (b.repostCount ?? 0) - (a.repostCount ?? 0));
     return arr.sort((a, b) => b.indexedAt.localeCompare(a.indexedAt)); // newest
   }, [posts, order]);
+  const unreadPosts = unreadSince ? sorted.filter(post => post.indexedAt > unreadSince) : [];
+  const firstUnreadUri = unreadPosts[0]?.uri;
   const postOrderKey = sorted.map(post => post.uri).join('\n');
 
   // Lunch/day break markers — only meaningful when adjacent posts in the
@@ -100,6 +105,9 @@ export default function PostList({
 
   return (
     <div ref={listRef} className="flex flex-col gap-3">
+      {onMarkRead && (
+        <UnreadBanner count={unreadPosts.length} targetUri={firstUnreadUri} onMarkRead={onMarkRead} />
+      )}
       {sorted.map(post => {
         const showDivider = order === 'oldest' && firstUnreadUri === post.uri;
         const breakType = breakMarkers.get(post.uri);

@@ -7,6 +7,7 @@ export function scrollToPost(uri: string, options: {
   block?: ScrollLogicalPosition;
   behavior?: ScrollBehavior;
   preferUnreadMarker?: boolean;
+  topOffset?: number;
 } = {}): () => void {
   const els = document.querySelectorAll<HTMLElement>('[data-post-uri]');
   let target: HTMLElement | null = null;
@@ -26,7 +27,17 @@ export function scrollToPost(uri: string, options: {
     ? target : target.querySelector<HTMLElement>('[data-unread-marker]') ?? target;
   const block = options.block ?? 'center';
 
-  targetEl.scrollIntoView({ behavior: options.behavior ?? 'smooth', block });
+  function scroll(behavior: ScrollBehavior) {
+    const previousMargin = targetEl.style.scrollMarginTop;
+    if (options.topOffset !== undefined) targetEl.style.scrollMarginTop = `${options.topOffset}px`;
+    try {
+      targetEl.scrollIntoView({ behavior, block });
+    } finally {
+      targetEl.style.scrollMarginTop = previousMargin;
+    }
+  }
+
+  scroll(options.behavior ?? 'smooth');
 
   // Re-correct for images above the target that load after the initial
   // scroll. Use an instant (non-smooth) re-scroll so corrections don't fight
@@ -43,7 +54,7 @@ export function scrollToPost(uri: string, options: {
   let pending = imagesAbove.length;
   const correct = () => {
     pending -= 1;
-    targetEl.scrollIntoView({ behavior: 'auto', block });
+    scroll('auto');
     if (pending <= 0) cleanup();
   };
 
