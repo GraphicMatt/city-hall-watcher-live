@@ -41,6 +41,89 @@ async function open(root = rootUri, strict = false) {
   return view;
 }
 
+function openArchive() {
+  return render(<ArchiveViewer posts={posts} label="Council" postCount={posts.length} slug="archive" />);
+}
+
+function expectSort(order: string, postIds: number[]) {
+  expect((screen.getByRole('combobox') as HTMLSelectElement).value).toBe(order);
+  expect(Array.from(document.querySelectorAll('[data-post-uri]'), post => post.id)).toEqual(
+    postIds.map(id => `post-post${id}`),
+  );
+}
+
+it('remembers both chronological sorts across live thread visits', async () => {
+  const live = await open();
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'oldest' } });
+  expectSort('oldest', [1, 2, 3]);
+  live.unmount();
+
+  const reloadedLive = await open();
+  expectSort('oldest', [1, 2, 3]);
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'newest' } });
+  reloadedLive.unmount();
+
+  await open();
+  expectSort('newest', [3, 2, 1]);
+  expect(localStorage.getItem('chw-post-sort')).toBe('newest');
+});
+
+it.each([
+  { order: 'most-liked', postIds: [3, 2, 1] },
+  { order: 'most-reposted', postIds: [1, 2, 3] },
+])('keeps $order local to the current live thread visit', async ({ order, postIds }) => {
+  localStorage.setItem('chw-post-sort', 'oldest');
+  const live = await open();
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: order } });
+  expectSort(order, postIds);
+  expect(localStorage.getItem('chw-post-sort')).toBe('oldest');
+  live.unmount();
+
+  await open();
+  expectSort('oldest', [1, 2, 3]);
+});
+
+it('opens archives oldest first and keeps archive selections local', () => {
+  localStorage.setItem('chw-post-sort', 'newest');
+  const archive = openArchive();
+  expectSort('oldest', [1, 2, 3]);
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'most-liked' } });
+  expectSort('most-liked', [3, 2, 1]);
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'oldest' } });
+  expect(localStorage.getItem('chw-post-sort')).toBe('newest');
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'newest' } });
+  expectSort('newest', [3, 2, 1]);
+  archive.unmount();
+
+  openArchive();
+  expectSort('oldest', [1, 2, 3]);
+});
+
+it.each([null, 'invalid', 'most-liked', 'most-reposted'])('uses the live default with saved sort %s', async saved => {
+  if (saved !== null) localStorage.setItem('chw-post-sort', saved);
+  await open();
+  expectSort('newest', [3, 2, 1]);
+});
+
+it('still lets readers change the live sort when storage is unavailable', async () => {
+  const unavailable = () => { throw new DOMException('Storage disabled', 'SecurityError'); };
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation(unavailable);
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(unavailable);
+
+  await open();
+  expectSort('newest', [3, 2, 1]);
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'oldest' } });
+  expectSort('oldest', [1, 2, 3]);
+});
+
+it('reads the latest saved sort when going back to a cached live thread', async () => {
+  await open();
+  expectSort('newest', [3, 2, 1]);
+  localStorage.setItem('chw-post-sort', 'oldest');
+  fireEvent(window, new PageTransitionEvent('pageshow', { persisted: true }));
+  expectSort('oldest', [1, 2, 3]);
+});
+
 it('does not fade, auto-scroll or mark fetched posts read on a first visit', async () => {
   await open();
   expect(document.querySelectorAll('.post-card-read')).toHaveLength(0);

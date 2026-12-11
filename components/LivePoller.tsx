@@ -7,7 +7,7 @@ import SiteHeader from './SiteHeader';
 import StatusBadge from './StatusBadge';
 import type { StatusType } from './StatusBadge';
 import PostList from './PostList';
-import type { SortOrder } from './PostList';
+import { usePostSortOrder } from './usePostSortOrder';
 import MetadataBar from './MetadataBar';
 import { setLastRead, markAllRead } from '@/lib/lastRead';
 import { beginLiveVisit } from '@/lib/liveVisit';
@@ -28,7 +28,7 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
   const [posts, setPosts] = useState<BlueskyPost[]>([]);
   const [newUris, setNewUris] = useState<Set<string>>(new Set());
   const [lastUpdated, setLastUpdated] = useState('');
-  const [order, setOrder] = useState<SortOrder>('newest');
+  const [order, setOrder] = usePostSortOrder();
   // Frozen read cutoff taken once when the page loads (or after
   // "Mark read"). Drives the "New" divider and the unread count so they don't
   // creep forward and cause a jumpy re-scroll as the reader scrolls past
@@ -204,7 +204,7 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
           </div>
           <select
             value={order}
-            onChange={e => setOrder(e.target.value as SortOrder)}
+            onChange={e => setOrder(e.target.value)}
             className="text-xs text-chw-tertiary bg-transparent border-none cursor-pointer p-0 hover:text-chw-text outline-none transition-colors"
           >
             <option value="newest">Newest first</option>
