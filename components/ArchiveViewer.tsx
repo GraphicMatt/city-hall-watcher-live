@@ -6,10 +6,8 @@ import { formatMeetingDateRange } from '@/lib/bluesky';
 import PostList from './PostList';
 import type { SortOrder } from './PostList';
 import MetadataBar from './MetadataBar';
-import UnreadBanner from './UnreadBanner';
 import SiteHeader from './SiteHeader';
 import { getLastRead, setLastRead, markAllRead } from '@/lib/lastRead';
-import { scrollToPost } from '@/lib/scroll';
 
 interface AdjacentSession {
   slug: string;
@@ -50,16 +48,6 @@ export default function ArchiveViewer({ posts, label, postCount, startedAt, ende
     }
   }, [slug]);
 
-  const unreadCount = baselineReadAt
-    ? posts.filter(p => p.indexedAt > baselineReadAt).length
-    : 0;
-
-  const firstUnreadUri = baselineReadAt
-    ? [...posts]
-        .sort((a, b) => a.indexedAt.localeCompare(b.indexedAt))
-        .find(p => p.indexedAt > baselineReadAt)?.uri ?? null
-    : null;
-
   const handlePostSeen = useCallback((indexedAt: string) => {
     setLastReadAt(prev => {
       if (!prev || indexedAt > prev) {
@@ -69,14 +57,6 @@ export default function ArchiveViewer({ posts, label, postCount, startedAt, ende
       return prev;
     });
   }, [slug]);
-
-  function handleJump() {
-    if (order !== 'oldest') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (firstUnreadUri) {
-      scrollToPost(firstUnreadUri);
-    }
-  }
 
   function handleMarkRead() {
     markAllRead(slug, posts);
@@ -126,8 +106,6 @@ export default function ArchiveViewer({ posts, label, postCount, startedAt, ende
       <SiteHeader right={HeaderRight} />
 
       {metadata && Object.values(metadata).some(Boolean) && <MetadataBar metadata={metadata} />}
-      <UnreadBanner count={unreadCount} order={order} onJump={handleJump} onMarkRead={handleMarkRead} />
-
       <main className="max-w-[640px] mx-auto px-4 py-6 pb-12">
         {(prevSession || nextSession) && <div className="mb-4">{MeetingNav}</div>}
 
@@ -192,7 +170,8 @@ export default function ArchiveViewer({ posts, label, postCount, startedAt, ende
           order={order}
           slug={slug}
           videoSegments={metadata?.videoSegments}
-          firstUnreadUri={firstUnreadUri}
+          unreadSince={baselineReadAt}
+          onMarkRead={handleMarkRead}
           onPostSeen={handlePostSeen}
         />
 

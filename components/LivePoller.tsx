@@ -9,9 +9,7 @@ import type { StatusType } from './StatusBadge';
 import PostList from './PostList';
 import type { SortOrder } from './PostList';
 import MetadataBar from './MetadataBar';
-import UnreadBanner from './UnreadBanner';
 import { setLastRead, markAllRead } from '@/lib/lastRead';
-import { scrollToPost } from '@/lib/scroll';
 import { beginLiveVisit } from '@/lib/liveVisit';
 import { prepareReturnScroll } from '@/lib/returnScroll';
 import PushNotifications from './PushNotifications';
@@ -156,29 +154,9 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
 
   const postCount = posts.length;
 
-  // Unread tracking — based on the frozen baseline so the divider/badge
-  // don't shift as the reader scrolls (see baselineReadAt above).
-  const unreadCount = baselineReadAt
-    ? posts.filter(p => p.indexedAt > baselineReadAt).length
-    : 0;
-
-  const firstUnreadUri = baselineReadAt
-    ? [...posts]
-        .sort((a, b) => a.indexedAt.localeCompare(b.indexedAt))
-        .find(p => p.indexedAt > baselineReadAt)?.uri ?? null
-    : null;
-
   const handlePostSeen = useCallback((indexedAt: string) => {
     setLastRead(rootUri, indexedAt);
   }, [rootUri]);
-
-  function handleJump() {
-    if (order !== 'oldest') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (firstUnreadUri) {
-      scrollToPost(firstUnreadUri);
-    }
-  }
 
   function handleMarkRead() {
     if (!posts.length) return;
@@ -213,8 +191,6 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
         </div>
       )}
 
-      <UnreadBanner count={unreadCount} order={order} onJump={handleJump} onMarkRead={handleMarkRead} />
-
       <main className="max-w-[640px] mx-auto px-4 py-6 pb-12">
         {/* Notifications are only offered while the thread is live. */}
         {!coverageEnded && <PushNotifications rootUri={rootUri} />}
@@ -242,7 +218,8 @@ export default function LivePoller({ rootUri, authorDid, metadata }: LivePollerP
           newUris={newUris}
           order={order}
           videoSegments={metadata?.videoSegments}
-          firstUnreadUri={firstUnreadUri}
+          unreadSince={baselineReadAt}
+          onMarkRead={handleMarkRead}
           onPostSeen={coverageEnded ? undefined : handlePostSeen}
           liveReadTracking={!coverageEnded}
           fadedThrough={fadedThrough}
