@@ -69,7 +69,8 @@ export default function PostList({
         if (lunchDaysUsed.has(dayKey)) continue;
         lunchDaysUsed.add(dayKey);
       }
-      markers.set(b.uri, breakType);
+      // The divider renders above the second post in the displayed pair.
+      markers.set(order === 'oldest' ? b.uri : a.uri, breakType);
     }
     return markers;
   }, [sorted, order]);
