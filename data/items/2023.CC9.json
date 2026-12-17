@@ -1,0 +1,59 @@
+{
+  "meetingCode": "2023.CC9",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:15:33.434133-05:00",
+  "items": [
+    {
+      "itemId": "2023.RM9.1",
+      "itemNumber": "RM9.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2023.RM9.2",
+      "itemNumber": "RM9.2",
+      "title": "Introduction of Striking Committee Report and New Business from City Officials"
+    },
+    {
+      "itemId": "2023.RM9.3",
+      "itemNumber": "RM9.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2023.RM9.4",
+      "itemNumber": "RM9.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2023.RM9.5",
+      "itemNumber": "RM9.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2023.RM9.6",
+      "itemNumber": "RM9.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2023.ST2.1",
+      "itemNumber": "ST2.1",
+      "title": "Council Member Appointments to Committees, Boards, and External Bodies"
+    },
+    {
+      "itemId": "2023.CC9.1",
+      "itemNumber": "CC9.1",
+      "title": "Declaring the Office of Councillor, Ward 20 - Scarborough Southwest Vacant and Filling the Vacancy"
+    },
+    {
+      "itemId": "2023.CC9.2",
+      "itemNumber": "CC9.2",
+      "title": "Election of the Deputy Speaker"
+    },
+    {
+      "itemId": "2023.BL9.1",
+      "itemNumber": "BL9.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}

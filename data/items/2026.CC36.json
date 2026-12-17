@@ -1,0 +1,389 @@
+{
+  "meetingCode": "2026.CC36",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:17:33.434218-05:00",
+  "items": [
+    {
+      "itemId": "2026.RM36.1",
+      "itemNumber": "RM36.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2026.RM36.2",
+      "itemNumber": "RM36.2",
+      "title": "Introduction of Committee Reports and New Business from the Mayor and City Officials"
+    },
+    {
+      "itemId": "2026.RM36.3",
+      "itemNumber": "RM36.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2026.RM36.4",
+      "itemNumber": "RM36.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2026.RM36.5",
+      "itemNumber": "RM36.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2026.RM36.6",
+      "itemNumber": "RM36.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2026.IA36.1",
+      "itemNumber": "IA36.1",
+      "title": "Blue Bin Litter"
+    },
+    {
+      "itemId": "2026.PH27.1",
+      "itemNumber": "PH27.1",
+      "title": "Growing Space for Trees: Protecting and Enhancing the Tree Canopy While Supporting Infill Housing and Addressing Concerns with Iceberg Homes - Recommendation Report"
+    },
+    {
+      "itemId": "2026.PH27.2",
+      "itemNumber": "PH27.2",
+      "title": "Toronto Builds - 1631 and 1641 Queen Street East, and 1080 (Portion) and 1090 Eastern Avenue - Official Plan and Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.PH27.3",
+      "itemNumber": "PH27.3",
+      "title": "Scarborough Centre Secondary Plan - Final Report"
+    },
+    {
+      "itemId": "2026.PH27.4",
+      "itemNumber": "PH27.4",
+      "title": "Housing Action Plan: Incorporating Low-rise Residential Lands into Zoning By-law 569-2013 - Etobicoke York District - Final Report"
+    },
+    {
+      "itemId": "2026.PH27.5",
+      "itemNumber": "PH27.5",
+      "title": "9 Shortt Street - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.PH27.6",
+      "itemNumber": "PH27.6",
+      "title": "405 Sherbourne Street - Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.PH27.7",
+      "itemNumber": "PH27.7",
+      "title": "405 Sherbourne Street - Alterations to a Designated Heritage Property under Section 42 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2026.PH27.8",
+      "itemNumber": "PH27.8",
+      "title": "Visitor Parking Requirements for New Development"
+    },
+    {
+      "itemId": "2026.PH27.10",
+      "itemNumber": "PH27.10",
+      "title": "20 Leslie Street - Official Plan Amendment- Appeal Report"
+    },
+    {
+      "itemId": "2026.PH27.11",
+      "itemNumber": "PH27.11",
+      "title": "125 The Queensway - Official Plan Amendment - Appeal Report"
+    },
+    {
+      "itemId": "2026.PH27.12",
+      "itemNumber": "PH27.12",
+      "title": "1543 - 1551 The Queensway and 66 and 76 Fordhouse Boulevard - Official Plan Amendment - Appeal Report"
+    },
+    {
+      "itemId": "2026.PH27.13",
+      "itemNumber": "PH27.13",
+      "title": "350, 360, 364 Evans Avenue and 14 - 16 Arnold Street- Official Plan Amendment- Appeal Report"
+    },
+    {
+      "itemId": "2026.PH27.15",
+      "itemNumber": "PH27.15",
+      "title": "140-150 Borough Drive - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2026.PH27.16",
+      "itemNumber": "PH27.16",
+      "title": "1497 Queen Street West - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2026.PH27.17",
+      "itemNumber": "PH27.17",
+      "title": "344 Jarvis Street - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2026.PH27.18",
+      "itemNumber": "PH27.18",
+      "title": "506 Jarvis Street - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2026.PH27.19",
+      "itemNumber": "PH27.19",
+      "title": "510 Jarvis Street - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2026.PH27.20",
+      "itemNumber": "PH27.20",
+      "title": "Preserving Employment Lands and Protecting Local Jobs"
+    },
+    {
+      "itemId": "2026.EY28.1",
+      "itemNumber": "EY28.1",
+      "title": "250 The East Mall - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.EY28.2",
+      "itemNumber": "EY28.2",
+      "title": "829 The Queensway - Official Plan Amendment and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.EY28.3",
+      "itemNumber": "EY28.3",
+      "title": "Agreement to Collaborate with Hydro One Network Inc. for Construction on the Etobicoke Greenway Trail Project"
+    },
+    {
+      "itemId": "2026.EY28.7",
+      "itemNumber": "EY28.7",
+      "title": "Application for a Clothing Drop Box Location Permit located at 2799 Weston Road"
+    },
+    {
+      "itemId": "2026.EY28.8",
+      "itemNumber": "EY28.8",
+      "title": "Assumption of Services, Registered Plan 66M-2564, 4208, 4210 and 4214 Dundas Street West, 4208 Dundas Development GP Inc."
+    },
+    {
+      "itemId": "2026.EY28.9",
+      "itemNumber": "EY28.9",
+      "title": "Assumption of Services, Registered Plan 66M-2552, Kipling Grove Court, Chimney Swift Court, Minto 19 Glen Agar Inc."
+    },
+    {
+      "itemId": "2026.NY29.3",
+      "itemNumber": "NY29.3",
+      "title": "Rawlinson Avenue between Eglinton Avenue and Broadway Avenue - Implementation of Permit Parking"
+    },
+    {
+      "itemId": "2026.NY29.4",
+      "itemNumber": "NY29.4",
+      "title": "11 Greenbriar Road - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.NY29.5",
+      "itemNumber": "NY29.5",
+      "title": "28-32 Evergreen Gardens - Part Lot Control Exemption Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.NY29.6",
+      "itemNumber": "NY29.6",
+      "title": "849 Eglinton Avenue East- Class 4 Noise Area Classification (NPC-300) - Final Report"
+    },
+    {
+      "itemId": "2026.NY29.8",
+      "itemNumber": "NY29.8",
+      "title": "2205 Sheppard Avenue East, Residences at Atria Inc. - Assumption of Services, Plan of Survey 66R-34936"
+    },
+    {
+      "itemId": "2026.NY29.18",
+      "itemNumber": "NY29.18",
+      "title": "Recipient of the 2026 Agnes Macphail Award - Dr. Blair Bigham"
+    },
+    {
+      "itemId": "2026.SC28.1",
+      "itemNumber": "SC28.1",
+      "title": "1212 to 1238 Kingston Road - Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.SC28.2",
+      "itemNumber": "SC28.2",
+      "title": "1212-1238 Kingston Road - Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.SC28.3",
+      "itemNumber": "SC28.3",
+      "title": "20, 40, 50, 70, 80 and 100 Cowdray Court Zoning By-law Amendment and Draft Plan of Subdivision Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.SC28.4",
+      "itemNumber": "SC28.4",
+      "title": "2912 to 2926 Sheppard Avenue East - Official Plan Amendment and Zoning By-law Amendment Applications - Appeal Report"
+    },
+    {
+      "itemId": "2026.SC28.6",
+      "itemNumber": "SC28.6",
+      "title": "Assumption of Services, Registered Plan 66M-2536, 85 Keeler Boulevard, Scarborough, Laurier Homes (Keeler) INC."
+    },
+    {
+      "itemId": "2026.SC28.13",
+      "itemNumber": "SC28.13",
+      "title": "Kingston Road and Kildonan Drive/Eastwood Avenue - Traffic Control Signals"
+    },
+    {
+      "itemId": "2026.SC28.15",
+      "itemNumber": "SC28.15",
+      "title": "1883 McNicoll Avenue - Left Turn Prohibition"
+    },
+    {
+      "itemId": "2026.TE28.1",
+      "itemNumber": "TE28.1",
+      "title": "409 Huron Street - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.2",
+      "itemNumber": "TE28.2",
+      "title": "409 Huron Street- Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.3",
+      "itemNumber": "TE28.3",
+      "title": "409 Huron Street - Alterations and Demolition of Heritage Attributes of a Designated Heritage Property under Section 33 and 34 of the Ontario Heritage Act and Authority to Enter into a Heritage Easement Agreement"
+    },
+    {
+      "itemId": "2026.TE28.4",
+      "itemNumber": "TE28.4",
+      "title": "808 Mount Pleasant Road and 247-251 Roehampton Avenue - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.5",
+      "itemNumber": "TE28.5",
+      "title": "146-150 Vaughan Road - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.6",
+      "itemNumber": "TE28.6",
+      "title": "5 Huntley Street and 2-8 Earl Street and a Portion of 10 Earl Street - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.7",
+      "itemNumber": "TE28.7",
+      "title": "5 Huntley Street and 2, 4, 6 and 8 Earl Street and a Portion of 10 Earl Street - Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.8",
+      "itemNumber": "TE28.8",
+      "title": "137 and 141 Isabella Street- Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.11",
+      "itemNumber": "TE28.11",
+      "title": "494-526 Richmond Street East and 156-162 Parliament Street - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.12",
+      "itemNumber": "TE28.12",
+      "title": "353-355 Sherbourne Street and 157 Carlton Street - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2026.TE28.14",
+      "itemNumber": "TE28.14",
+      "title": "147-151 Liberty Street and 54-68 Fraser Avenue - Official Plan and Zoning By-law Amendment Application - Appeal Report"
+    },
+    {
+      "itemId": "2026.TE28.15",
+      "itemNumber": "TE28.15",
+      "title": "280 Commissioners Street - Official Plan Amendment - Appeal Report"
+    },
+    {
+      "itemId": "2026.TE28.23",
+      "itemNumber": "TE28.23",
+      "title": "Bedford Road (287 Davenport Road and 141-145 Bedford Road) - Construction Staging Area"
+    },
+    {
+      "itemId": "2026.TE28.26",
+      "itemNumber": "TE28.26",
+      "title": "294-300 Sherbourne Street - Construction Staging Area"
+    },
+    {
+      "itemId": "2026.TE28.27",
+      "itemNumber": "TE28.27",
+      "title": "Ontario Line - Construction Update - Fourth Quarter 2025"
+    },
+    {
+      "itemId": "2026.TE28.34",
+      "itemNumber": "TE28.34",
+      "title": "Various Developments to be Excluded from Permit Parking in the Toronto and East York Community Council Area - Non-Delegated"
+    },
+    {
+      "itemId": "2026.TE28.36",
+      "itemNumber": "TE28.36",
+      "title": "Runnymede Road - Parking Amendments"
+    },
+    {
+      "itemId": "2026.TE28.44",
+      "itemNumber": "TE28.44",
+      "title": "199 College Street Community Benefits Charge, College Streetscape"
+    },
+    {
+      "itemId": "2026.TE28.48",
+      "itemNumber": "TE28.48",
+      "title": "Left Turn Prohibition from Bathurst Street onto Barton Avenue"
+    },
+    {
+      "itemId": "2026.TE28.50",
+      "itemNumber": "TE28.50",
+      "title": "Recipient of the 2026 Agnes Macphail Award"
+    },
+    {
+      "itemId": "2026.FWC9.2",
+      "itemNumber": "FWC9.2",
+      "title": "FIFA World Cup 2026 Toronto: Non-Competitive Contract with AmpThink for Temporary Network Expansion and Integration at Toronto Stadium"
+    },
+    {
+      "itemId": "2026.CC36.1",
+      "itemNumber": "CC36.1",
+      "title": "Amending Item 2024.TE15.12 - 1266 Queen Street West - Official Plan and Zoning By-law Amendment Application - Decision Report - Refusal of Official Plan Amendment and Approval of Zoning By-law Amendment"
+    },
+    {
+      "itemId": "2026.CC36.2",
+      "itemNumber": "CC36.2",
+      "title": "Waiving Application Fees to Support the Redevelopment of Safehaven, 1173 Bloor Street West"
+    },
+    {
+      "itemId": "2026.CC36.3",
+      "itemNumber": "CC36.3",
+      "title": "FIFA World Cup 2026 Toronto: Authority to Install FIFA World Cup 2026 Banners on Bridge Structures"
+    },
+    {
+      "itemId": "2026.CC36.4",
+      "itemNumber": "CC36.4",
+      "title": "Council Member Appointments to the Hockey Hall of Fame Board of Directors"
+    },
+    {
+      "itemId": "2026.CC36.5",
+      "itemNumber": "CC36.5",
+      "title": "Business Improvement Areas - 2026 Operating Budgets - Report 1"
+    },
+    {
+      "itemId": "2026.CC36.6",
+      "itemNumber": "CC36.6",
+      "title": "1799 St. Clair Avenue West - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2026.CC36.7",
+      "itemNumber": "CC36.7",
+      "title": "278 to 280 Viewmount Avenue - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2026.CC36.8",
+      "itemNumber": "CC36.8",
+      "title": "250 to 258 Viewmount Avenue - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2026.CC36.9",
+      "itemNumber": "CC36.9",
+      "title": "Development Charges By-law 1137-2022 - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2026.CC36.10",
+      "itemNumber": "CC36.10",
+      "title": "353 to 355 Sherbourne Street and 157 Carlton Street - Alterations to a Designated Heritage Property under Section 42 of the Ontario Heritage Act and Authority to Enter into a Heritage Easement Agreement"
+    },
+    {
+      "itemId": "2026.BL36.1",
+      "itemNumber": "BL36.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}

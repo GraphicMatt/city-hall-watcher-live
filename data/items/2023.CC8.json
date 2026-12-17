@@ -1,0 +1,1164 @@
+{
+  "meetingCode": "2023.CC8",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:15:29.784693-05:00",
+  "items": [
+    {
+      "itemId": "2023.RM8.1",
+      "itemNumber": "RM8.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2023.RM8.2",
+      "itemNumber": "RM8.2",
+      "title": "Confirmation of Minutes"
+    },
+    {
+      "itemId": "2023.RM8.3",
+      "itemNumber": "RM8.3",
+      "title": "Introduction of Committee Reports and New Business from City Officials"
+    },
+    {
+      "itemId": "2023.RM8.4",
+      "itemNumber": "RM8.4",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2023.RM8.5",
+      "itemNumber": "RM8.5",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2023.RM8.6",
+      "itemNumber": "RM8.6",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2023.RM8.7",
+      "itemNumber": "RM8.7",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2023.DM8.1",
+      "itemNumber": "DM8.1",
+      "title": "Ombudsman Toronto Report: An Investigation into Toronto Community Housing Corporation's Tenant Human Rights Complaints Process"
+    },
+    {
+      "itemId": "2023.EX6.1",
+      "itemNumber": "EX6.1",
+      "title": "Review of City of Toronto Guiding Principles for Executive Compensation Policies at City Agencies and Corporations"
+    },
+    {
+      "itemId": "2023.EX6.2",
+      "itemNumber": "EX6.2",
+      "title": "Toronto Building, Fleet Services and Paramedic Services - Employee Retention and Attraction, and Memoranda of Agreement with Local 79 and Local 416"
+    },
+    {
+      "itemId": "2023.EX6.3",
+      "itemNumber": "EX6.3",
+      "title": "Capital Variance Report for the Twelve months Ended December 31, 2022"
+    },
+    {
+      "itemId": "2023.EX6.4",
+      "itemNumber": "EX6.4",
+      "title": "Operating Variance Report for the Twelve Months Ended December 31, 2022"
+    },
+    {
+      "itemId": "2023.EX6.5",
+      "itemNumber": "EX6.5",
+      "title": "Capital Variance Report for the Four months Ended April 30, 2023"
+    },
+    {
+      "itemId": "2023.EX6.6",
+      "itemNumber": "EX6.6",
+      "title": "Operating Variance Report for the Four Months Ended April 30, 2023"
+    },
+    {
+      "itemId": "2023.EX6.9",
+      "itemNumber": "EX6.9",
+      "title": "2023 Levy on Railway Roadways and Rights-of-Way and on Power Utility Transmission and Distribution Corridors"
+    },
+    {
+      "itemId": "2023.EX6.10",
+      "itemNumber": "EX6.10",
+      "title": "2023 Heads and Beds Levy on Institutions"
+    },
+    {
+      "itemId": "2023.EX6.11",
+      "itemNumber": "EX6.11",
+      "title": "Toronto Water 2023 Capital Budget and 2024-2032 Capital Plan Adjustments"
+    },
+    {
+      "itemId": "2023.EX6.13",
+      "itemNumber": "EX6.13",
+      "title": "St. Lawrence Centre for the Arts Redevelopment"
+    },
+    {
+      "itemId": "2023.EX6.14",
+      "itemNumber": "EX6.14",
+      "title": "Expanding Housing Options in Neighbourhoods - Beaches-East York Pilot Project: Status Update and Directions Report"
+    },
+    {
+      "itemId": "2023.EX6.15",
+      "itemNumber": "EX6.15",
+      "title": "Build Toronto Inc. (Build Toronto) 2022 Annual General Meeting and Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.16",
+      "itemNumber": "EX6.16",
+      "title": "Casa Loma Corporation 2022 Annual General Meeting and Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.17",
+      "itemNumber": "EX6.17",
+      "title": "Lakeshore Arena Corporation 2022 Annual General Meeting and Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.18",
+      "itemNumber": "EX6.18",
+      "title": "Toronto Community Housing Corporation - Annual General Meeting and 2022 Audited Consolidated Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.19",
+      "itemNumber": "EX6.19",
+      "title": "Toronto Hydro Corporation Annual General Meeting and 2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.20",
+      "itemNumber": "EX6.20",
+      "title": "Toronto Pan Am Sports Centre Annual General Meeting and 2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.21",
+      "itemNumber": "EX6.21",
+      "title": "Toronto Port Lands Company Annual General Meeting and 2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.22",
+      "itemNumber": "EX6.22",
+      "title": "Toronto Seniors Housing Corporation Annual General Meeting and 2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.EX6.23",
+      "itemNumber": "EX6.23",
+      "title": "Graphic Image Delivery"
+    },
+    {
+      "itemId": "2023.EX6.24",
+      "itemNumber": "EX6.24",
+      "title": "Request for Presentation from the Toronto Transit Commission on Changes to Wheel-Trans Service"
+    },
+    {
+      "itemId": "2023.EX6.25",
+      "itemNumber": "EX6.25",
+      "title": "Non-competitive Contract with Gensler Architecture & Design Canada Inc. for Architectural Services for the FIFA World Cup 2026 Toronto Capital Project at BMO Field"
+    },
+    {
+      "itemId": "2023.EX6.27",
+      "itemNumber": "EX6.27",
+      "title": "Request for a Line of Credit Guarantee for Toronto Artscape Inc."
+    },
+    {
+      "itemId": "2023.EX6.28",
+      "itemNumber": "EX6.28",
+      "title": "Authorization to pursue designation as a Model City for the United Nations Environment Programme's Generation Restoration Project"
+    },
+    {
+      "itemId": "2023.AU2.1",
+      "itemNumber": "AU2.1",
+      "title": "2022 Audited Financial Statements - Consolidated City, Sinking Funds, and Consolidated Trust Funds"
+    },
+    {
+      "itemId": "2023.AU2.2",
+      "itemNumber": "AU2.2",
+      "title": "City of Toronto Audit Findings Report for the Year Ended December 31, 2022"
+    },
+    {
+      "itemId": "2023.AU2.3",
+      "itemNumber": "AU2.3",
+      "title": "Financial Statements for the Year Ended December 31, 2022 - Agencies"
+    },
+    {
+      "itemId": "2023.AU2.4",
+      "itemNumber": "AU2.4",
+      "title": "Status of the Financial Statement Audits of the City’s Agencies and Corporations for the Year Ended December 31, 2022"
+    },
+    {
+      "itemId": "2023.AU2.5",
+      "itemNumber": "AU2.5",
+      "title": "A Review of the Procurement and Award of the Winter Maintenance Performance-Based Contracts"
+    },
+    {
+      "itemId": "2023.AU2.6",
+      "itemNumber": "AU2.6",
+      "title": "Winter Maintenance Program Follow-Up: Status of Previous Auditor General’s Recommendations and Processes to Hold Contractors Accountable to New Contract Terms"
+    },
+    {
+      "itemId": "2023.AU2.7",
+      "itemNumber": "AU2.7",
+      "title": "City of Toronto's Modular Housing Initiative: The Need to Balance Fast Delivery with Stronger Management of Contracts and Costs"
+    },
+    {
+      "itemId": "2023.AU2.8",
+      "itemNumber": "AU2.8",
+      "title": "Auditor General’s June 2023 Status Report on Outstanding Recommendations"
+    },
+    {
+      "itemId": "2023.AU2.9",
+      "itemNumber": "AU2.9",
+      "title": "Investigation into Allegations of Wrongdoing Regarding Building Inspections of 2 Houses"
+    },
+    {
+      "itemId": "2023.AU2.10",
+      "itemNumber": "AU2.10",
+      "title": "Auditor General's Office - Report on the Results of Applying Specified Auditing Procedures to Financial Information other than Financial Statements for the Years Ended December 31, 2022, and 2021"
+    },
+    {
+      "itemId": "2023.AU2.11",
+      "itemNumber": "AU2.11",
+      "title": "Award of Request for Proposal Doc3872102334 to Grant Thornton LLP for External Audit Services for City Arenas, Community Centres and Other Entities"
+    },
+    {
+      "itemId": "2023.AU2.12",
+      "itemNumber": "AU2.12",
+      "title": "Community Centres - 2022 and 2021 Audited Financial Statements and Status of Outstanding 2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.AU2.13",
+      "itemNumber": "AU2.13",
+      "title": "Arenas - 2019 Audited Financial Statements of Leaside Memorial Community Gardens Arena and Status of Outstanding 2022 and Prior Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.AU2.14",
+      "itemNumber": "AU2.14",
+      "title": "Business Improvement Areas - Update on 2020-2022 Audited Financial Statements"
+    },
+    {
+      "itemId": "2023.HL5.4",
+      "itemNumber": "HL5.4",
+      "title": "Service Agreements Awarded and Executed by the Medical Officer of Health for 2023"
+    },
+    {
+      "itemId": "2023.EC5.1",
+      "itemNumber": "EC5.1",
+      "title": "Alcohol in Parks Pilot Program"
+    },
+    {
+      "itemId": "2023.EC5.2",
+      "itemNumber": "EC5.2",
+      "title": "Changes to the Upper Village Business Improvement Area Board of Management"
+    },
+    {
+      "itemId": "2023.GG5.4",
+      "itemNumber": "GG5.4",
+      "title": "Amendment to Non-Competitive Blanket Contract Number 47024284 with Canadian Red Cross Society"
+    },
+    {
+      "itemId": "2023.GG5.6",
+      "itemNumber": "GG5.6",
+      "title": "Non-Competitive Contract with Kone Inc. for Escalator Maintenance and Repair Work at Union Station"
+    },
+    {
+      "itemId": "2023.GG5.7",
+      "itemNumber": "GG5.7",
+      "title": "Non-Competitive Contract with R Courier for the Provision of Courier Services for the Distribution and Transportation of Vaccine and Non-Medical Supplies for Toronto Public Health"
+    },
+    {
+      "itemId": "2023.GG5.8",
+      "itemNumber": "GG5.8",
+      "title": "Award of Negotiated Request for Proposal Doc 36872270278 to Enterprise Rent-A-Car Canada Company for Supply of Various Rental Vehicles"
+    },
+    {
+      "itemId": "2023.GG5.10",
+      "itemNumber": "GG5.10",
+      "title": "Amendments to Municipal Code Chapter 217, Records (Corporate)"
+    },
+    {
+      "itemId": "2023.GG5.12",
+      "itemNumber": "GG5.12",
+      "title": "Occupational Health and Safety Report: End of Year 2022"
+    },
+    {
+      "itemId": "2023.GG5.14",
+      "itemNumber": "GG5.14",
+      "title": "Emergency Repairs to Raw Water Valves at F. J. Horgan Treatment Plant"
+    },
+    {
+      "itemId": "2023.IE5.1",
+      "itemNumber": "IE5.1",
+      "title": "Two-Stroke Engine Small Equipment: Steps to Pursue a Ban"
+    },
+    {
+      "itemId": "2023.IE5.5",
+      "itemNumber": "IE5.5",
+      "title": "Planning for an E-Scooter Pilot"
+    },
+    {
+      "itemId": "2023.IE5.6",
+      "itemNumber": "IE5.6",
+      "title": "Streetscape Design Gaps"
+    },
+    {
+      "itemId": "2023.PH5.1",
+      "itemNumber": "PH5.1",
+      "title": "Bill 109 Implementation, Phase 2 - Recommended Official Plan and Municipal Code Amendments respecting Delegated Authority for Minor Zoning By-laws"
+    },
+    {
+      "itemId": "2023.PH5.2",
+      "itemNumber": "PH5.2",
+      "title": "Official Plan Amendment for Bill 97 Transition - Authorizing the Continuation of Institutional and Commercial Uses in Employment Areas - Final Report"
+    },
+    {
+      "itemId": "2023.PH5.3",
+      "itemNumber": "PH5.3",
+      "title": "Our Plan Toronto: Recommendations on Seventy Employment Area Conversion Requests and Chapter 7 Site and Area Specific Policy Review - Final Report"
+    },
+    {
+      "itemId": "2023.PH5.8",
+      "itemNumber": "PH5.8",
+      "title": "2023 Toronto Heritage Grant Awards"
+    },
+    {
+      "itemId": "2023.PH5.9",
+      "itemNumber": "PH5.9",
+      "title": "87 Boston Avenue, 749 - 753 Broadview Avenue, and 685 Danforth Avenue - Properties Included on the City's Heritage Register - Consideration of Objections"
+    },
+    {
+      "itemId": "2023.PH5.10",
+      "itemNumber": "PH5.10",
+      "title": "123 Wynford Drive - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.PH5.11",
+      "itemNumber": "PH5.11",
+      "title": "42 Maitland Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.PH5.12",
+      "itemNumber": "PH5.12",
+      "title": "38 Walmer Road - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.PH5.13",
+      "itemNumber": "PH5.13",
+      "title": "639 - 651 Yonge Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.PH5.14",
+      "itemNumber": "PH5.14",
+      "title": "650 Yonge Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.PH5.15",
+      "itemNumber": "PH5.15",
+      "title": "664 - 680 Yonge Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.EY6.1",
+      "itemNumber": "EY6.1",
+      "title": "1860, 1860A, 1862, 1864, 1866, 1866A and 1868 Keele Street - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.EY6.2",
+      "itemNumber": "EY6.2",
+      "title": "2801 Jane Street - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.EY6.3",
+      "itemNumber": "EY6.3",
+      "title": "408 Horner Avenue - Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.EY6.4",
+      "itemNumber": "EY6.4",
+      "title": "5230 Dundas Street West, 3825 Bloor Street West and 0 Beamish Drive - Official Plan Amendment, Zoning By-law Amendment and Draft Plan of Subdivision Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.EY6.13",
+      "itemNumber": "EY6.13",
+      "title": "555 Rexdale Boulevard (Non-Delegated) - Traffic Control Signals"
+    },
+    {
+      "itemId": "2023.EY6.19",
+      "itemNumber": "EY6.19",
+      "title": "1001-1037 The Queensway - Construction Staging Area"
+    },
+    {
+      "itemId": "2023.EY6.20",
+      "itemNumber": "EY6.20",
+      "title": "240 Markland Drive - Construction Staging Area"
+    },
+    {
+      "itemId": "2023.EY6.21",
+      "itemNumber": "EY6.21",
+      "title": "Colonel Samuel Smith Park Drive - Parking Amendments"
+    },
+    {
+      "itemId": "2023.EY6.23",
+      "itemNumber": "EY6.23",
+      "title": "315-327 Royal York Road and 27-39 Newcastle Street - Community Benefits and Class 4 Area Noise Classification - Request for Direction Report"
+    },
+    {
+      "itemId": "2023.EY6.25",
+      "itemNumber": "EY6.25",
+      "title": "Driftwood Avenue - No Stopping"
+    },
+    {
+      "itemId": "2023.NY6.1",
+      "itemNumber": "NY6.1",
+      "title": "1840 Bayview Avenue - Zoning By-law Amendment Application - Appeal Report"
+    },
+    {
+      "itemId": "2023.NY6.2",
+      "itemNumber": "NY6.2",
+      "title": "133 and 141 Erskine Avenue - Zoning By-law Amendment Application - Appeal Report"
+    },
+    {
+      "itemId": "2023.NY6.3",
+      "itemNumber": "NY6.3",
+      "title": "1 Herons Hill Way - Zoning Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.NY6.4",
+      "itemNumber": "NY6.4",
+      "title": "1181 Sheppard Avenue East - Official Plan Amendment and Zoning Amendment Application - Appeal Report"
+    },
+    {
+      "itemId": "2023.NY6.5",
+      "itemNumber": "NY6.5",
+      "title": "2901 Bayview Avenue and 630 Sheppard Avenue East Application to Lift the Holding Provisions (H) - Decision Report- Approval"
+    },
+    {
+      "itemId": "2023.NY6.6",
+      "itemNumber": "NY6.6",
+      "title": "3125 - 3389 Steeles Avenue East and 4000 Victoria Park Avenue - Part Lot Control Exemption - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.NY6.8",
+      "itemNumber": "NY6.8",
+      "title": "Daniel Cozens Court - Assumption of Services, Registered Plan 66M-2539, Grandfield Homes (Kenton) Limited"
+    },
+    {
+      "itemId": "2023.NY6.9",
+      "itemNumber": "NY6.9",
+      "title": "1710 - 1736 Bayview Avenue - Construction Staging Area"
+    },
+    {
+      "itemId": "2023.NY6.24",
+      "itemNumber": "NY6.24",
+      "title": "94 Cortleigh Boulevard - Inclusion on the Heritage Register"
+    },
+    {
+      "itemId": "2023.SC6.3",
+      "itemNumber": "SC6.3",
+      "title": "2328 to 2350 Kingston Road - Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.4",
+      "itemNumber": "SC6.4",
+      "title": "2911 Eglinton Avenue East - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.5",
+      "itemNumber": "SC6.5",
+      "title": "3355, 3357, 3365 Kingston Road and 34 Annis Road - Official Plan Amendment and Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.6",
+      "itemNumber": "SC6.6",
+      "title": "750 Huntingwood Drive - Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.7",
+      "itemNumber": "SC6.7",
+      "title": "2499 to 2525 Victoria Park Avenue - Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.8",
+      "itemNumber": "SC6.8",
+      "title": "875 Morningside Avenue (840 Military Trail) Official Plan and Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.9",
+      "itemNumber": "SC6.9",
+      "title": "1050 Military Trail - Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.10",
+      "itemNumber": "SC6.10",
+      "title": "3431 to 3449 St. Clair Avenue East and 67 Elfreda Boulevard - Official Plan Amendment and Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.SC6.11",
+      "itemNumber": "SC6.11",
+      "title": "1555 Midland Avenue - Part Lot Control Exemption Application - Final Report"
+    },
+    {
+      "itemId": "2023.SC6.12",
+      "itemNumber": "SC6.12",
+      "title": "300 Borough Drive, 1755 Brimley Road, 400 to 580 Progress Avenue and 350 Town Centre Court - Official Plan Amendment - Request for Direction Report"
+    },
+    {
+      "itemId": "2023.SC6.13",
+      "itemNumber": "SC6.13",
+      "title": "Our Scarborough Centre Secondary Plan Study - Proposals Report"
+    },
+    {
+      "itemId": "2023.SC6.14",
+      "itemNumber": "SC6.14",
+      "title": "Sheppard Avenue East and Palmdale Drive/Silver Maple Gate - Traffic Control Signals"
+    },
+    {
+      "itemId": "2023.SC6.16",
+      "itemNumber": "SC6.16",
+      "title": "Meadowvale Road - Two-Way Centre Left-Turn Only Lane"
+    },
+    {
+      "itemId": "2023.SC6.20",
+      "itemNumber": "SC6.20",
+      "title": "4569 Kingston Road - Construction Staging Area Time Extension"
+    },
+    {
+      "itemId": "2023.TE6.2",
+      "itemNumber": "TE6.2",
+      "title": "3239-3251 Dundas Street West - Zoning By-law Amendment and Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.3",
+      "itemNumber": "TE6.3",
+      "title": "1613 St. Clair Avenue West - Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.4",
+      "itemNumber": "TE6.4",
+      "title": "310-330 Front Street West - Zoning By-law Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.5",
+      "itemNumber": "TE6.5",
+      "title": "61-85 Hanna Avenue and 120 Lynn Williams Street - Zoning Amendment - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.6",
+      "itemNumber": "TE6.6",
+      "title": "125 The Esplanade - City Initiated Rezoning, Extension of Temporary Use By-law - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.7",
+      "itemNumber": "TE6.7",
+      "title": "1-7 Yonge Street - Official Plan Amendment and Zoning Amendment Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.8",
+      "itemNumber": "TE6.8",
+      "title": "148-158 Avenue Road and 220-234 Davenport Road -Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.9",
+      "itemNumber": "TE6.9",
+      "title": "145 St. George Street - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.10",
+      "itemNumber": "TE6.10",
+      "title": "1080-1088 Yonge Street - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.11",
+      "itemNumber": "TE6.11",
+      "title": "1087-1091 Yonge Street and 9 Price Street - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.12",
+      "itemNumber": "TE6.12",
+      "title": "73-79 Ardmore Road (Formerly 1647 Bathurst Street) - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.13",
+      "itemNumber": "TE6.13",
+      "title": "45, 57-93 Balliol Street - Zoning By-law Amendment, and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.14",
+      "itemNumber": "TE6.14",
+      "title": "569-573 Christie Street - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.15",
+      "itemNumber": "TE6.15",
+      "title": "632-652 Northcliffe Boulevard - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.16",
+      "itemNumber": "TE6.16",
+      "title": "170 Roehampton Avenue - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.17",
+      "itemNumber": "TE6.17",
+      "title": "775-783 Vaughan Road and 680-690 Northcliffe Boulevard - Official Plan and Zoning By-law Amendment, and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.18",
+      "itemNumber": "TE6.18",
+      "title": "1404-1428 Yonge Street - Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.19",
+      "itemNumber": "TE6.19",
+      "title": "550 Adelaide Street East - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.20",
+      "itemNumber": "TE6.20",
+      "title": "401 Dundas Street East - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.21",
+      "itemNumber": "TE6.21",
+      "title": "325 Gerrard Street East (Regent Park Phases 4 and 5) - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.22",
+      "itemNumber": "TE6.22",
+      "title": "88 Isabella Street - Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.23",
+      "itemNumber": "TE6.23",
+      "title": "64-66 Wellesley Street East, 552-560 Church Street and 564-570 Church Street - Official Plan and Zoning By-law Amendment and Rental Housing Demolition Applications - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.24",
+      "itemNumber": "TE6.24",
+      "title": "510-528 Yonge Street and 7 Breadalbane Street - Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.25",
+      "itemNumber": "TE6.25",
+      "title": "16, 20 and 26 Cosburn Avenue - Zoning By-law Amendment and Rental Housing Demolition Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.26",
+      "itemNumber": "TE6.26",
+      "title": "1793 and 1795 Danforth Avenue - Zoning By-law Amendment Application - Decision Report - Approval"
+    },
+    {
+      "itemId": "2023.TE6.27",
+      "itemNumber": "TE6.27",
+      "title": "200 University Avenue - Official Plan Amendment, Zoning By-law Amendment, and Site Plan Control Applications - Appeal Report"
+    },
+    {
+      "itemId": "2023.TE6.28",
+      "itemNumber": "TE6.28",
+      "title": "49-51 Yonge Street - Zoning By-law Amendment Application - Appeal Report"
+    },
+    {
+      "itemId": "2023.TE6.29",
+      "itemNumber": "TE6.29",
+      "title": "224 Davenport Road - Alterations to a Heritage Property and Authority to Enter into a Heritage Easement Agreement"
+    },
+    {
+      "itemId": "2023.TE6.30",
+      "itemNumber": "TE6.30",
+      "title": "1404 and 1420 Yonge Street - Alterations to Heritage Properties and Authority to Enter into a Heritage Easement Agreement and 1404 and 1406 Yonge Street - Demolition of Heritage Properties"
+    },
+    {
+      "itemId": "2023.TE6.31",
+      "itemNumber": "TE6.31",
+      "title": "64 Wellesley Street East - Alterations to a Heritage Property and Authority to Enter into a Heritage Easement Agreement"
+    },
+    {
+      "itemId": "2023.TE6.32",
+      "itemNumber": "TE6.32",
+      "title": "1191 Bathurst Street, 6-12 Cawthra Square, 21-37 Kensington Avenue, and 171 Lowther Avenue - Inclusion on the Heritage Register"
+    },
+    {
+      "itemId": "2023.TE6.52",
+      "itemNumber": "TE6.52",
+      "title": "244-260 Church Street - Construction Staging Area Time Extension"
+    },
+    {
+      "itemId": "2023.TE6.53",
+      "itemNumber": "TE6.53",
+      "title": "Dundas Street West at Bloor Street West - Lane Designations"
+    },
+    {
+      "itemId": "2023.TE6.62",
+      "itemNumber": "TE6.62",
+      "title": "Temporary Adjustments to Traffic and Parking Regulations for 2023 Canadian National Exhibition (Non-Delegated)"
+    },
+    {
+      "itemId": "2023.TE6.63",
+      "itemNumber": "TE6.63",
+      "title": "Traffic Control Signals - Main Street"
+    },
+    {
+      "itemId": "2023.TE6.65",
+      "itemNumber": "TE6.65",
+      "title": "On-Street Electric Vehicle Charging Stations (Various Locations) - Parking Amendments (Non-Delegated Locations)"
+    },
+    {
+      "itemId": "2023.TE6.66",
+      "itemNumber": "TE6.66",
+      "title": "Use of Nathan Phillips Square for Various Events - September 1, 2023 - April 30, 2024"
+    },
+    {
+      "itemId": "2023.TE6.67",
+      "itemNumber": "TE6.67",
+      "title": "Appointment of Public Members to the Toronto and East York Community Preservation Panel"
+    },
+    {
+      "itemId": "2023.TE6.69",
+      "itemNumber": "TE6.69",
+      "title": "Appointment of Public Members to the McCormick Playground Arena Board"
+    },
+    {
+      "itemId": "2023.TE6.74",
+      "itemNumber": "TE6.74",
+      "title": "Traffic Control Signals - Carlton Street and Homewood Avenue"
+    },
+    {
+      "itemId": "2023.TE6.75",
+      "itemNumber": "TE6.75",
+      "title": "Traffic Control Signals - Yonge Street and Grenville Street/Wood Street"
+    },
+    {
+      "itemId": "2023.TE6.76",
+      "itemNumber": "TE6.76",
+      "title": "Traffic Control Signals - Yonge Street and Maitland Street/Breadalbane Street"
+    },
+    {
+      "itemId": "2023.TE6.79",
+      "itemNumber": "TE6.79",
+      "title": "CaféTO Curb Lane Cafés on Queen Street West"
+    },
+    {
+      "itemId": "2023.TE6.80",
+      "itemNumber": "TE6.80",
+      "title": "Year Round Curb Lane Café Operations on King Street West"
+    },
+    {
+      "itemId": "2023.TE6.81",
+      "itemNumber": "TE6.81",
+      "title": "Direction regarding parkland dedication and secured Section 37 contribution for 1404-1428 Yonge Street"
+    },
+    {
+      "itemId": "2023.TE6.86",
+      "itemNumber": "TE6.86",
+      "title": "Parking Amendments - 387 Bloor Street East (The Canopy Hotel)"
+    },
+    {
+      "itemId": "2023.TE6.90",
+      "itemNumber": "TE6.90",
+      "title": "Permit Parking - Logan Avenue"
+    },
+    {
+      "itemId": "2023.TE6.96",
+      "itemNumber": "TE6.96",
+      "title": "461 King Street West - CaféTO Curb Lane Café"
+    },
+    {
+      "itemId": "2023.TE6.98",
+      "itemNumber": "TE6.98",
+      "title": "624 King Street West - CaféTO Curb Lane Café"
+    },
+    {
+      "itemId": "2023.TM2.1",
+      "itemNumber": "TM2.1",
+      "title": "City of Toronto Recommendations for Metrolinx's Ontario Line Construction within the Toronto and East York District"
+    },
+    {
+      "itemId": "2023.CC8.1",
+      "itemNumber": "CC8.1",
+      "title": "Council Member Appointments"
+    },
+    {
+      "itemId": "2023.CC8.2",
+      "itemNumber": "CC8.2",
+      "title": "Declaring Gender-Based Violence and Intimate Partner Violence an Epidemic in the City of Toronto"
+    },
+    {
+      "itemId": "2023.CC8.3",
+      "itemNumber": "CC8.3",
+      "title": "Annual Report of the Toronto Lobbyist Registrar for the Year 2022"
+    },
+    {
+      "itemId": "2023.CC8.4",
+      "itemNumber": "CC8.4",
+      "title": "Appointment of a Public Member as Chair of the Administrative Penalty Tribunal"
+    },
+    {
+      "itemId": "2023.CC8.5",
+      "itemNumber": "CC8.5",
+      "title": "Legal Challenge to Bill 184 - Protecting Tenants and Strengthening Community Housing Act, 2020"
+    },
+    {
+      "itemId": "2023.CC8.6",
+      "itemNumber": "CC8.6",
+      "title": "537-547 Eglinton Avenue East and 59 and 61 Hoyle Avenue - Official Plan and Zoning By-law Amendment - Ontario Land Tribunal Appeals - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.7",
+      "itemNumber": "CC8.7",
+      "title": "640 Lansdowne Avenue - Zoning By-law Amendment Application - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.8",
+      "itemNumber": "CC8.8",
+      "title": "83-95A Bloor Street West - Ontario Land Tribunal Hearing - Request for Further Directions"
+    },
+    {
+      "itemId": "2023.CC8.9",
+      "itemNumber": "CC8.9",
+      "title": "1837-1845 Bayview Avenue - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.10",
+      "itemNumber": "CC8.10",
+      "title": "1891 Eglinton Avenue East - Official Plan Amendment and Zoning By-law Amendment - Ontario Land Tribunal Hearing - Status Update"
+    },
+    {
+      "itemId": "2023.CC8.11",
+      "itemNumber": "CC8.11",
+      "title": "Sherway Area Secondary Plan - City-initiated Official Plan Amendment - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.12",
+      "itemNumber": "CC8.12",
+      "title": "King-Spadina Secondary Plan - City-initiated Official Plan Amendment - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.13",
+      "itemNumber": "CC8.13",
+      "title": "294-300 Sherbourne Street - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.14",
+      "itemNumber": "CC8.14",
+      "title": "3291 Kingston Road, 2 and 4 Windy Ridge Drive - Official Plan Amendment, Zoning By-law Amendment and Rental Housing Demolition Applications - Ontario Land Tribunal Hearing - Request for Directions Report"
+    },
+    {
+      "itemId": "2023.CC8.15",
+      "itemNumber": "CC8.15",
+      "title": "4121 Kingston Road - Zoning By-law Amendment - Ontario Land Tribunal Appeal - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.16",
+      "itemNumber": "CC8.16",
+      "title": "4630 Kingston Road - Zoning By-law Amendment Application - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.17",
+      "itemNumber": "CC8.17",
+      "title": "225-229 Queen Street East and 120-134 Sherbourne Street - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.18",
+      "itemNumber": "CC8.18",
+      "title": "20 Broadoaks Drive and 11 Catford Road - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.19",
+      "itemNumber": "CC8.19",
+      "title": "1181 Sheppard Avenue East - Rezoning and Official Plan Amendment - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.20",
+      "itemNumber": "CC8.20",
+      "title": "West Queen West Planning Study (Bathurst Street to Roncesvalles Avenue) - Official Plan Amendment - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.21",
+      "itemNumber": "CC8.21",
+      "title": "500 Sheppard Avenue East - Ontario Land Tribunal Hearing - Request for Directions"
+    },
+    {
+      "itemId": "2023.CC8.22",
+      "itemNumber": "CC8.22",
+      "title": "383 and 387 Sherbourne Street - Zoning By-law Amendment Application - Request for Direction Report"
+    },
+    {
+      "itemId": "2023.CC8.23",
+      "itemNumber": "CC8.23",
+      "title": "906 Yonge Street and 25 McMurrich Street - Zoning By-law Amendment - Appeal Report"
+    },
+    {
+      "itemId": "2023.CC8.24",
+      "itemNumber": "CC8.24",
+      "title": "Demolition of a Heritage Attribute and a Structure to a Designated Property at 35 Kingsway Crescent"
+    },
+    {
+      "itemId": "2023.CC8.25",
+      "itemNumber": "CC8.25",
+      "title": "Alterations to a Heritage Property and Authority to Enter into a Heritage Easement Agreement - 551 Mount Pleasant Road (Regent Theatre)"
+    },
+    {
+      "itemId": "2023.CC8.26",
+      "itemNumber": "CC8.26",
+      "title": "Alterations to a Heritage Property and Authority to Amend a Heritage Easement Agreement - 60 Mill Street"
+    },
+    {
+      "itemId": "2023.CC8.27",
+      "itemNumber": "CC8.27",
+      "title": "29 Basin Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.CC8.28",
+      "itemNumber": "CC8.28",
+      "title": "33 and 37 Maitland Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.CC8.29",
+      "itemNumber": "CC8.29",
+      "title": "137 Bond Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.CC8.30",
+      "itemNumber": "CC8.30",
+      "title": "350 Bloor Street East - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.CC8.31",
+      "itemNumber": "CC8.31",
+      "title": "409 Huron Street - Notice of Intention to Designate a Property under Part IV, Section 29 of the Ontario Heritage Act"
+    },
+    {
+      "itemId": "2023.CC8.32",
+      "itemNumber": "CC8.32",
+      "title": "15 Elm Street - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2023.CC8.33",
+      "itemNumber": "CC8.33",
+      "title": "789-793 Don Mills Road - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2023.CC8.34",
+      "itemNumber": "CC8.34",
+      "title": "200 University Avenue - Proposed Designation By-Law under Part IV, Section 29 of the Ontario Heritage Act - Consideration of Objection"
+    },
+    {
+      "itemId": "2023.MM8.1",
+      "itemNumber": "MM8.1",
+      "title": "399 Jane Street - Liquor Licence Application - Gigli Café - Licence 2192032 - by Councillor Gord Perks, seconded by Councillor Alejandra Bravo"
+    },
+    {
+      "itemId": "2023.MM8.2",
+      "itemNumber": "MM8.2",
+      "title": "Authority to Enter Into Nominal Fee Licence Agreements with Four Existing Food Bank Operators at Six Parks, Forestry and Recreation Locations - by Councillor Shelley Carroll, seconded by Councillor Mike Colle"
+    },
+    {
+      "itemId": "2023.MM8.3",
+      "itemNumber": "MM8.3",
+      "title": "962 College Street - Liquor Licence Application - Fat Seoul Restaurant - Licence 2069404 - by Councillor Alejandra Bravo, seconded by Councillor Gord Perks"
+    },
+    {
+      "itemId": "2023.MM8.4",
+      "itemNumber": "MM8.4",
+      "title": "Protecting the Science Centre to Support Thorncliffe and Flemingdon Park - by Councillor Josh Matlow, seconded by Councillor Jon Burnside"
+    },
+    {
+      "itemId": "2023.MM8.5",
+      "itemNumber": "MM8.5",
+      "title": "Authorization to Release Section 37 Funds to the Toronto District School Board for Islington Junior Middle School to support the School’s Greenspace Redevelopment Initiative - by Councillor Amber Morley, seconded by Councillor Jamaal Myers"
+    },
+    {
+      "itemId": "2023.MM8.6",
+      "itemNumber": "MM8.6",
+      "title": "64 Mildenhall Road - Request for City Solicitor to Attend at the Toronto Local Appeal Body - by Councillor Jaye Robinson, seconded by Councillor Mike Colle"
+    },
+    {
+      "itemId": "2023.MM8.7",
+      "itemNumber": "MM8.7",
+      "title": "1136 Queen Street West - Liquor Licence Application - Drake Bakes T.B.K.A. Bar Prima - Licence 2183417 - by Councillor Alejandra Bravo, seconded by Councillor Gord Perks"
+    },
+    {
+      "itemId": "2023.MM8.8",
+      "itemNumber": "MM8.8",
+      "title": "1183 Dundas Street West - Liquor Licence Application - Clandestino - Licence 2244976 - by Councillor Alejandra Bravo, seconded by Councillor Gord Perks"
+    },
+    {
+      "itemId": "2023.MM8.9",
+      "itemNumber": "MM8.9",
+      "title": "Authorization to Release Section 37 Funds from the Development at 2161-2165 Lake Shore Boulevard West for Indigenous Public Art at Humber Bay - by Councillor Amber Morley, seconded by Councillor Shelley Carroll"
+    },
+    {
+      "itemId": "2023.MM8.10",
+      "itemNumber": "MM8.10",
+      "title": "Re-opening and Amending Item 2023.CC7.14 - 100 Davenport Road - Ontario Land Tribunal Hearing - Request for Directions - by Councillor Dianne Saxe, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.11",
+      "itemNumber": "MM8.11",
+      "title": "Authorization to Release Section 37 Funds to St. Clare's Multifaith Society for the Purchase of 1112 Ossington Avenue - by Councillor Alejandra Bravo, seconded by Councillor Paula Fletcher"
+    },
+    {
+      "itemId": "2023.MM8.12",
+      "itemNumber": "MM8.12",
+      "title": "Reimbursement of Cities Forum 2023 Conference Expenses, Torino, Italy - by Councillor Nick Mantas, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.13",
+      "itemNumber": "MM8.13",
+      "title": "1646 Queen Street East, Casa Di Giorgio - CaféTO Curb Lane Café - Waiving Platform Requirements - by Councillor Brad Bradford, seconded by Councillor Frances Nunziata"
+    },
+    {
+      "itemId": "2023.MM8.14",
+      "itemNumber": "MM8.14",
+      "title": "Authorization to Transfer Funds from Parks, Forestry and Recreation to Waterfront Toronto for the Legacy Art Project Toronto - by Councillor Ausma Malik, seconded by Councillor Alejandra Bravo"
+    },
+    {
+      "itemId": "2023.MM8.15",
+      "itemNumber": "MM8.15",
+      "title": "Making it Official: Establishing Danforth Avenue, between Main Street and Pharmacy Avenue, as Banglatown - by Councillor Brad Bradford, seconded by Councillor Gary Crawford"
+    },
+    {
+      "itemId": "2023.MM8.16",
+      "itemNumber": "MM8.16",
+      "title": "Mount Dennis “Community for All Action Plan” - by Councillor Frances Nunziata, seconded by Councillor Brad Bradford"
+    },
+    {
+      "itemId": "2023.MM8.17",
+      "itemNumber": "MM8.17",
+      "title": "Prioritizing Non-Profit Housing in the Concept 2 Keys (C2K) Program - by Councillor Frances Nunziata, seconded by Councillor Brad Bradford"
+    },
+    {
+      "itemId": "2023.MM8.18",
+      "itemNumber": "MM8.18",
+      "title": "17 Courtsfield Crescent - Request for City Solicitor to Attend at the Toronto Local Appeal Body - by Councillor Stephen Holyday, seconded by Councillor Jon Burnside"
+    },
+    {
+      "itemId": "2023.MM8.19",
+      "itemNumber": "MM8.19",
+      "title": "Allocate Section 37 Funds for City-owned site at 5200 Yonge Street to allow Scarborough Food Security Initiatives (Feed Scarborough) to Support Success of City-initiated Food Incubator Program - by Councillor Lily Cheng, seconded by Councillor Vincent Crisanti"
+    },
+    {
+      "itemId": "2023.MM8.20",
+      "itemNumber": "MM8.20",
+      "title": "Acquiring Strategic New Parkland for Residents Moving into Dense Neighbourhood on the East Side of Yonge North Secondary Plan - by Councillor Lily Cheng, seconded by Councillor James Pasternak"
+    },
+    {
+      "itemId": "2023.MM8.21",
+      "itemNumber": "MM8.21",
+      "title": "Summer Consultations, Happened so Fast! - by Councillor Paula Fletcher, seconded by Councillor Alejandra Bravo"
+    },
+    {
+      "itemId": "2023.MM8.22",
+      "itemNumber": "MM8.22",
+      "title": "Request to Review the Nomination Requirements for Mayoral Candidates - by Councillor Stephen Holyday, seconded by Councillor Nick Mantas"
+    },
+    {
+      "itemId": "2023.MM8.23",
+      "itemNumber": "MM8.23",
+      "title": "Interim Relocation of YMCA to St. Patrick's Market by Councillor Ausma Malik, seconded by Alejandra Bravo"
+    },
+    {
+      "itemId": "2023.MM8.24",
+      "itemNumber": "MM8.24",
+      "title": "Building Up Our Parks and Our Communities - by Councillor Jamaal Myers, seconded by Councillor Amber Morley"
+    },
+    {
+      "itemId": "2023.MM8.25",
+      "itemNumber": "MM8.25",
+      "title": "Supporting the Development of Supportive Housing - Assistance to Reena's Project at 165 Elm Ridge Drive - by Councillor Mike Colle, seconded by Councillor Shelley Carroll"
+    },
+    {
+      "itemId": "2023.MM8.26",
+      "itemNumber": "MM8.26",
+      "title": "2 Cora Crescent - Request City Solicitor to appeal Committee of Adjustment decision to the Toronto Local Appeal Body - by Councillor Michael Thompson, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.27",
+      "itemNumber": "MM8.27",
+      "title": "1192 Queen Street West - Liquor Licence Application - Beaver Café T.B.K.A. Eleven Ninety-Two (Licence 2150657) - by Councillor Alejandra Bravo, seconded by Councillor Paula Fletcher"
+    },
+    {
+      "itemId": "2023.MM8.28",
+      "itemNumber": "MM8.28",
+      "title": "Deadly Tanker Truck Crashes on Highway 401 - by Councillor Mike Colle, seconded by Councillor James Pasternak"
+    },
+    {
+      "itemId": "2023.MM8.29",
+      "itemNumber": "MM8.29",
+      "title": "Securing Shelter and Support for Refugees - by Mayor Olivia Chow, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.30",
+      "itemNumber": "MM8.30",
+      "title": "Authority to Amend the 2023-2032 Capital Budget and Plan for Parks, Forestry and Recreation for Alexandra Park Improvements Body - by Councillor Ausma Malik, seconded by Councillor Gord Perks"
+    },
+    {
+      "itemId": "2023.MM8.31",
+      "itemNumber": "MM8.31",
+      "title": "Supporting the Development of Affordable Housing - Assistance to Brenyon Way's Project at 25 Sewells Road - by Deputy Mayor Jennifer McKelvie, seconded by Councillor Mike Colle"
+    },
+    {
+      "itemId": "2023.MM8.32",
+      "itemNumber": "MM8.32",
+      "title": "Installation of Two Commercial Loading Zones - Danforth Avenue - by Councillor Paula Fletcher, seconded by Councillor Dianne Saxe"
+    },
+    {
+      "itemId": "2023.MM8.33",
+      "itemNumber": "MM8.33",
+      "title": "Safety Improvements to Complete Streets, Ward 3 and Ward 4 - by Councillor Gord Perks, seconded by Councillor Amber Morley"
+    },
+    {
+      "itemId": "2023.MM8.34",
+      "itemNumber": "MM8.34",
+      "title": "Authority to enter into an Agreement with The Regional Municipality of York - Cost Share on the Steeles Avenue Grade Separation - by Councillor Nick Mantas, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.35",
+      "itemNumber": "MM8.35",
+      "title": "Accommodating the 2023 Just for Laughs Street Festival - by Councillor Chris Moise, seconded by Councillor Shelley Carroll"
+    },
+    {
+      "itemId": "2023.MM8.36",
+      "itemNumber": "MM8.36",
+      "title": "Supporting the Development of Phase 2 of the Lawrence Heights Revitalization - by Councillor Mike Colle, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.MM8.37",
+      "itemNumber": "MM8.37",
+      "title": "Supporting Toronto’s Film and Television Production Industry in Response to Current Labour Disruptions - by Councillor Paula Fletcher, seconded by Shelley Carroll"
+    },
+    {
+      "itemId": "2023.MM8.38",
+      "itemNumber": "MM8.38",
+      "title": "Expanding the Basement Flooding Protection Subsidy Program Eligibility Criteria to include Registered Owners of Existing Residential Fourplexes - by Councillor Dianne Saxe, seconded by Councillor Josh Matlow"
+    },
+    {
+      "itemId": "2023.MM8.39",
+      "itemNumber": "MM8.39",
+      "title": "Providing More Public Access to Fairbank Memorial Park During Trunk Sewer Construction Project - by Councillor Josh Matlow, seconded by Councillor Alejandra Bravo"
+    },
+    {
+      "itemId": "2023.MM8.40",
+      "itemNumber": "MM8.40",
+      "title": "Reopening and Amending MM7.39 - Authorization to Release Section 37 Funds from the Development at 316 Bloor Street West - by Councillor Dianne Saxe, seconded by Councillor Chris Moise"
+    },
+    {
+      "itemId": "2023.MM8.41",
+      "itemNumber": "MM8.41",
+      "title": "Creating a Pathway for the Beach Business Improvement Area to Install a Parkette on Queen Street East, west of Beech Avenue - by Councillor Brad Bradford, seconded by Councillor James Pasternak"
+    },
+    {
+      "itemId": "2023.MM8.42",
+      "itemNumber": "MM8.42",
+      "title": "Reopening and Amending Item 2023.TE5.8 - 500 Macpherson Avenue - Official Plan and Zoning By-law Amendment Application - Decision Report - Approval - by Councillor Josh Matlow, seconded by Councillor Dianne Saxe"
+    },
+    {
+      "itemId": "2023.MM8.43",
+      "itemNumber": "MM8.43",
+      "title": "Accepting Donations for Shelter and Support for Refugees - by Mayor Olivia Chow, seconded by Deputy Mayor Jennifer McKelvie"
+    },
+    {
+      "itemId": "2023.BL8.1",
+      "itemNumber": "BL8.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}

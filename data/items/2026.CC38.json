@@ -1,0 +1,59 @@
+{
+  "meetingCode": "2026.CC38",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:17:41.066099-05:00",
+  "items": [
+    {
+      "itemId": "2026.RM38.1",
+      "itemNumber": "RM38.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2026.RM38.2",
+      "itemNumber": "RM38.2",
+      "title": "Introduction of New Business submitted by City Officials"
+    },
+    {
+      "itemId": "2026.RM38.3",
+      "itemNumber": "RM38.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2026.RM38.4",
+      "itemNumber": "RM38.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2026.RM38.5",
+      "itemNumber": "RM38.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2026.RM38.6",
+      "itemNumber": "RM38.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2026.MPB38.1",
+      "itemNumber": "MPB38.1",
+      "title": "2026 Operating and Capital Budget"
+    },
+    {
+      "itemId": "2026.CC38.1",
+      "itemNumber": "CC38.1",
+      "title": "Budget Implementation Including Property Tax Rates, User Fees and Related Matters"
+    },
+    {
+      "itemId": "2026.CC38.2",
+      "itemNumber": "CC38.2",
+      "title": "Response to Ontario Regulation 286/09 Budget Matters - Expenses"
+    },
+    {
+      "itemId": "2026.BL38.1",
+      "itemNumber": "BL38.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}

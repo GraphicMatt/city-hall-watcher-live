@@ -1,0 +1,59 @@
+{
+  "meetingCode": "2024.CC15",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:15:59.623942-05:00",
+  "items": [
+    {
+      "itemId": "2024.RM15.1",
+      "itemNumber": "RM15.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2024.RM15.2",
+      "itemNumber": "RM15.2",
+      "title": "Introduction of the Mayor's Proposed Budget and New Business from City Officials"
+    },
+    {
+      "itemId": "2024.RM15.3",
+      "itemNumber": "RM15.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2024.RM15.4",
+      "itemNumber": "RM15.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2024.RM15.5",
+      "itemNumber": "RM15.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2024.RM15.6",
+      "itemNumber": "RM15.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2024.MPB15.1",
+      "itemNumber": "MPB15.1",
+      "title": "2024 Operating and Capital Budgets"
+    },
+    {
+      "itemId": "2024.CC15.1",
+      "itemNumber": "CC15.1",
+      "title": "Budget Implementation Including Property Tax Rates, User Fees and Related Matters"
+    },
+    {
+      "itemId": "2024.CC15.2",
+      "itemNumber": "CC15.2",
+      "title": "Response to Ontario Regulation 286/09 Budget Matters - Expenses"
+    },
+    {
+      "itemId": "2024.BL15.1",
+      "itemNumber": "BL15.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}
