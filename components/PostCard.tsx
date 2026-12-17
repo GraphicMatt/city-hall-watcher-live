@@ -4,6 +4,8 @@ import { decodeHtmlEntities } from '@/lib/twitter';
 import ImageGallery from './ImageGallery';
 import VideoPlayer from './VideoPlayer';
 import VoteCard from './VoteCard';
+import LinkCards from './LinkCards';
+import { getLinkCards } from '@/lib/linkCards';
 
 interface PostCardProps {
   post: BlueskyPost;
@@ -185,6 +187,7 @@ export default function PostCard({ post, isNew, isRead = false, slug, videoSegme
   const permalinkUrl = slug ? `/${slug}/${postId}` : null;
   const ytResult = videoSegments?.length ? getYoutubeTimestampUrl(post, videoSegments) : null;
   const retweet = parseOldStyleRetweet(post);
+  const linkCards = getLinkCards(post);
 
   return (
     <div
@@ -234,6 +237,9 @@ export default function PostCard({ post, isNew, isRead = false, slug, videoSegme
           {linkifyText(post)}
         </p>
       )}
+      {/* Right under the text, so a card sits next to the link it previews
+          rather than below a screenshot. */}
+      <LinkCards cards={linkCards} />
       {post.voteCard ? (
         <VoteCard card={post.voteCard} />
       ) : images.length > 0 ? (
