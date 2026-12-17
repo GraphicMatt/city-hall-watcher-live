@@ -9,6 +9,11 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
 
 const nextConfig: NextConfig = {
   allowedDevOrigins,
+  // The agenda item title lookup reads every items and vote file by directory
+  // listing, which file tracing can't follow on its own.
+  outputFileTracingIncludes: {
+    '/api/tmmis-items': ['./data/votes/**/*.json', './data/items/**/*.json'],
+  },
   async headers() {
     return [{
       source: '/sw.js',

@@ -1,0 +1,59 @@
+{
+  "meetingCode": "2023.CC4",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:15:10.820323-05:00",
+  "items": [
+    {
+      "itemId": "2023.RM4.1",
+      "itemNumber": "RM4.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2023.RM4.2",
+      "itemNumber": "RM4.2",
+      "title": "Introduction of the Mayor's Proposed Budget and New Business from City Officials"
+    },
+    {
+      "itemId": "2023.RM4.3",
+      "itemNumber": "RM4.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2023.RM4.4",
+      "itemNumber": "RM4.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2023.RM4.5",
+      "itemNumber": "RM4.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2023.RM4.6",
+      "itemNumber": "RM4.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2023.MPB4.1",
+      "itemNumber": "MPB4.1",
+      "title": "2023 Operating and Capital Budgets"
+    },
+    {
+      "itemId": "2023.CC4.1",
+      "itemNumber": "CC4.1",
+      "title": "Property Taxes, User Fees and Related Matters"
+    },
+    {
+      "itemId": "2023.CC4.2",
+      "itemNumber": "CC4.2",
+      "title": "Response to Ontario Regulation 286/09 Budget Matters - Expenses"
+    },
+    {
+      "itemId": "2023.BL4.1",
+      "itemNumber": "BL4.1",
+      "title": "Introduction of General Bills and Confirming Bills"
+    }
+  ]
+}

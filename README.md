@@ -108,6 +108,23 @@ official Minutes into `data/votes/{meetingCode}.json`. `lib/voteMatching.ts`
 then pairs each vote with the post describing it, and `VoteCard` renders an
 accessible text version of what used to be a screenshot of a vote tally.
 
+### Link cards
+
+Links in posts get card-style previews (`components/LinkCards.tsx`). Most
+use the card Bluesky saved with the post. Links to City agenda items get a
+card titled from `data/items/{meetingCode}.json`, which the same scraper
+writes from every item heading on an agenda or minutes page. Items no file
+covers fall back to the titles in `data/votes/`.
+
+For live threads, scrape the agenda and deploy before the meeting:
+
+```bash
+python3 votecard-maker/chw_minutes_scraper.py "https://secure.toronto.ca/council/report.do?meeting=2026.CC42&type=agenda"
+```
+
+The minutes run afterwards adds items that came up during the meeting to
+the same file.
+
 ### Layout
 
 | Path | What's in it |

@@ -1,0 +1,49 @@
+{
+  "meetingCode": "2024.CC25",
+  "sources": [
+    "minutes"
+  ],
+  "updatedAt": "2026-12-17T16:16:44.364733-05:00",
+  "items": [
+    {
+      "itemId": "2024.RM25.1",
+      "itemNumber": "RM25.1",
+      "title": "Call to Order"
+    },
+    {
+      "itemId": "2024.RM25.2",
+      "itemNumber": "RM25.2",
+      "title": "Introduction of Item CC25.1"
+    },
+    {
+      "itemId": "2024.RM25.3",
+      "itemNumber": "RM25.3",
+      "title": "Declarations of Interest"
+    },
+    {
+      "itemId": "2024.RM25.4",
+      "itemNumber": "RM25.4",
+      "title": "Petitions"
+    },
+    {
+      "itemId": "2024.RM25.5",
+      "itemNumber": "RM25.5",
+      "title": "Presentations, Introductions and Announcements"
+    },
+    {
+      "itemId": "2024.RM25.6",
+      "itemNumber": "RM25.6",
+      "title": "Review of the Order Paper"
+    },
+    {
+      "itemId": "2024.CC25.1",
+      "itemNumber": "CC25.1",
+      "title": "Results of Collective Bargaining Negotiations between the City of Toronto and Toronto Civic Employees Union Local 416"
+    },
+    {
+      "itemId": "2024.BL25.1",
+      "itemNumber": "BL25.1",
+      "title": "Introduction of a Confirming Bill"
+    }
+  ]
+}
