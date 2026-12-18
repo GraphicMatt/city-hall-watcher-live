@@ -56,6 +56,15 @@ describe('getLinkCards', () => {
     }]);
   });
 
+  it('turns an untitled YouTube card into a YouTube card titled later', () => {
+    const uri = 'https://www.youtube.com/watch?v=URDEDlmTVH8';
+    expect(getLinkCards(post('Watch', externalEmbed({ uri, title: '', description: 'YouTube video' })))).toEqual([
+      { kind: 'youtube', uri, videoId: 'URDEDlmTVH8' },
+    ]);
+    // Another site's link with a v= parameter isn't YouTube.
+    expect(getLinkCards(post('x', externalEmbed({ uri: 'https://example.com/?v=URDEDlmTVH8', title: '' })))).toEqual([]);
+  });
+
   it('drops stored cards with no title', () => {
     expect(getLinkCards(post('x', externalEmbed({ uri: 'https://www.cbc.ca/news/1', title: '' })))).toEqual([]);
   });

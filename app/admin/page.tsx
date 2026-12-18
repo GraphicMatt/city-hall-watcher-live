@@ -6,6 +6,7 @@ import type { ActiveSession, ArchiveEntry } from '@/lib/kv';
 import MetadataEditor from '@/components/MetadataEditor';
 import AdminShell, { adminCard, adminCardLabel } from '@/components/AdminShell';
 import AdminPastSessions from '@/components/AdminPastSessions';
+import AdminAgendaItems, { meetingCodeFromUrl } from '@/components/AdminAgendaItems';
 
 // How many threads the dashboard shows before linking to /admin/threads.
 const RECENT_THREAD_COUNT = 5;
@@ -250,6 +251,10 @@ function AdminDashboard() {
           </div>
         )}
       </div>
+
+      <AdminAgendaItems
+        suggestedMeetingCode={meetingCodeFromUrl(session?.metadata?.minutesUrl) || meetingCodeFromUrl(session?.metadata?.agendaUrl)}
+      />
 
       {/* Recent threads */}
       {archiveIndex.length > 0 && (

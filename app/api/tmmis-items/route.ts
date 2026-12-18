@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isValidTmmisItemId, MAX_TMMIS_IDS_PER_REQUEST as MAX_IDS } from '@/lib/linkCards';
-import { lookupTitle } from '@/lib/tmmisItems';
+import { getFileIndex, getKvIndex, lookupTitle } from '@/lib/tmmisItems';
 
 // GET /api/tmmis-items?ids=2026.CC40.1,2026.EX33.1
 // → { items: { "2026.CC40.1": "Title…", "2026.EX33.1": null } }
-// Titles come from committed files, so they only change on deploy. The CDN
-// keeps answers for a day (a deploy clears it); browsers always check back,
-// so a title added for a live meeting reaches readers who already asked.
+// Items collected from the admin (KV) are checked before the committed files,
+// since they're the newer of the two. Those can change at any time, so the CDN
+// keeps an answer for only a minute; browsers always check back.
 export async function GET(request: NextRequest) {
   const ids = [...new Set(
     (request.nextUrl.searchParams.get('ids') ?? '')
@@ -22,11 +22,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: `At most ${MAX_IDS} ids` }, { status: 400 });
   }
 
+  const kvIndex = await getKvIndex();
+  const fileIndex = getFileIndex();
   const items: Record<string, string | null> = {};
-  for (const id of ids) items[id] = lookupTitle(id);
+  for (const id of ids) items[id] = lookupTitle(id, kvIndex) ?? lookupTitle(id, fileIndex);
 
   return NextResponse.json(
     { items },
-    { headers: { 'Cache-Control': 'public, max-age=0, must-revalidate, s-maxage=86400' } },
+    { headers: { 'Cache-Control': 'public, max-age=0, must-revalidate, s-maxage=60' } },
   );
 }
