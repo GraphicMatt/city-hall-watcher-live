@@ -3,10 +3,12 @@ import { join } from 'path';
 import type { MinutesVote } from './bluesky';
 import { splitTmmisItemId } from './linkCards';
 
-// Agenda item titles, from two kinds of committed file:
+// Agenda item titles, from:
+//   - items collected from /admin and kept in KV (lib/agendaItemsStore.ts),
+//     for meetings too recent to have a committed file;
 //   - data/items/{meetingCode}.json: every item on a meeting's agenda or
 //     minutes, voted on or not, with its exact item ID. Written by
-//     votecard-maker/chw_minutes_scraper.py.
+//     votecard-maker/chw_minutes_scraper.py;
 //   - data/votes/{meetingCode}.json: recorded votes only. The fallback for
 //     meetings with no items file.
 
@@ -23,15 +25,15 @@ export interface VotesFile {
 export interface TitleIndex {
   // Exact item ID ("2026.PH31.2") → title, from items files.
   byId: Map<string, string>;
-  // Item number ("EX33.1") → the years it appears under, from vote files.
-  // Item numbers are unique within a council term, but a vote file's year is
+  // Item number ("EX33.1") → the years it appears under, from vote files and
+  // from items whose exact ID isn't known (pasted text). Item numbers are unique within a council term, but a vote file's year is
   // the year Council met, which can be a year after the committee meeting
   // that gives the item its ID (a January Council meeting takes up December
   // committee items).
   byNumber: Map<string, Array<{ year: number; title: string }>>;
 }
 
-let _index: TitleIndex | null = null;
+let _fileIndex: TitleIndex | null = null;
 
 export function buildTitleIndex(votesFiles: VotesFile[], itemsFiles: AgendaItemsFile[] = []): TitleIndex {
   const byId = new Map<string, string>();
@@ -45,6 +47,19 @@ export function buildTitleIndex(votesFiles: VotesFile[], itemsFiles: AgendaItems
   }
 
   const byNumber: TitleIndex['byNumber'] = new Map();
+  const addByNumber = (itemNumber: string, year: number, title: string) => {
+    const entries = byNumber.get(itemNumber) ?? [];
+    if (!entries.some(e => e.year === year)) entries.push({ year, title });
+    byNumber.set(itemNumber, entries);
+  };
+  for (const { items } of itemsFiles) {
+    for (const item of items ?? []) {
+      const parts = item.itemId ? splitTmmisItemId(item.itemId) : null;
+      const title = item.title?.trim();
+      if (parts && title) addByNumber(parts.itemNumber, parts.year, title);
+    }
+  }
+
   for (const { meetingCode, votes } of votesFiles) {
     const year = Number(meetingCode.slice(0, 4));
     if (!Number.isFinite(year)) continue;
@@ -52,9 +67,7 @@ export function buildTitleIndex(votesFiles: VotesFile[], itemsFiles: AgendaItems
       const itemNumber = vote.itemNumber?.trim().toUpperCase();
       const title = vote.itemTitle?.trim();
       if (!itemNumber || !title) continue;
-      const entries = byNumber.get(itemNumber) ?? [];
-      if (!entries.some(e => e.year === year)) entries.push({ year, title });
-      byNumber.set(itemNumber, entries);
+      addByNumber(itemNumber, year, title);
     }
   }
 
@@ -84,8 +97,9 @@ function readDataDir<T>(dirName: string, pick: (raw: unknown) => T | null): Arra
   return files;
 }
 
-function loadIndex(): TitleIndex {
-  if (_index) return _index;
+// The committed files, read once per server instance.
+export function getFileIndex(): TitleIndex {
+  if (_fileIndex) return _fileIndex;
   const votesFiles = readDataDir('votes', raw => {
     const votes: unknown = Array.isArray(raw) ? raw : (raw as { votes?: unknown })?.votes;
     return Array.isArray(votes) ? { votes: votes as VotesFile['votes'] } : null;
@@ -94,15 +108,38 @@ function loadIndex(): TitleIndex {
     const items = (raw as { items?: unknown })?.items;
     return Array.isArray(items) ? { items: items as AgendaItemsFile['items'] } : null;
   });
-  _index = buildTitleIndex(votesFiles, itemsFiles);
-  return _index;
+  _fileIndex = buildTitleIndex(votesFiles, itemsFiles);
+  return _fileIndex;
 }
 
-// The item's title, or null when no file covers it. An items file's exact ID
-// wins. Otherwise the vote files are matched by item number: same year, then
-// the following one (see byNumber), never further, since a matching item
-// number four years away is from another term.
-export function lookupTitle(itemId: string, index: TitleIndex = loadIndex()): string | null {
+// Items collected from the admin, re-read at most once a minute per server
+// instance. Saving through the admin route clears it at once.
+const KV_INDEX_TTL_MS = 60_000;
+let _kvIndex: { index: TitleIndex; loadedAt: number } | null = null;
+
+export function clearKvIndex() {
+  _kvIndex = null;
+}
+
+export async function getKvIndex(): Promise<TitleIndex> {
+  if (_kvIndex && Date.now() - _kvIndex.loadedAt < KV_INDEX_TTL_MS) return _kvIndex.index;
+  const { listAgendaItemRecords } = await import('./agendaItemsStore');
+  let index: TitleIndex;
+  try {
+    index = buildTitleIndex([], await listAgendaItemRecords());
+  } catch {
+    // KV unreachable: the committed files still answer.
+    index = buildTitleIndex([]);
+  }
+  _kvIndex = { index, loadedAt: Date.now() };
+  return index;
+}
+
+// The item's title in one index, or null. An exact ID wins. Otherwise items
+// are matched by item number: same year, then the following one (see
+// byNumber), never further, since a matching item number four years away is
+// from another term.
+export function lookupTitle(itemId: string, index: TitleIndex = getFileIndex()): string | null {
   const parts = splitTmmisItemId(itemId);
   if (!parts) return null;
   const exactId = index.byId.get(`${parts.year}.${parts.itemNumber}`);

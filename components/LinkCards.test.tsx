@@ -2,8 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import LinkCards from './LinkCards';
 import { resetTmmisTitlesForTest } from '@/lib/tmmisTitles';
+import { resetYoutubeTitlesForTest } from '@/lib/youtubeTitles';
 
-afterEach(() => resetTmmisTitlesForTest());
+afterEach(() => {
+  resetTmmisTitlesForTest();
+  resetYoutubeTitlesForTest();
+});
 
 function tmmis(itemId: string) {
   return { kind: 'tmmis' as const, itemId, uri: `https://secure.toronto.ca/council/agenda-item.do?item=${itemId}` };
@@ -36,6 +40,21 @@ describe('LinkCards', () => {
     expect(screen.getByRole('link').getAttribute('href')).toBe(
       'https://secure.toronto.ca/council/agenda-item.do?item=2026.EX33.1',
     );
+  });
+
+  it('titles an untitled YouTube card from oEmbed, with the video’s thumbnail', async () => {
+    const fetchMock = vi.fn(async () => Response.json({ title: 'City Council - December 9, 2026' }));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<LinkCards cards={[{ kind: 'youtube', uri: 'https://www.youtube.com/watch?v=URDEDlmTVH8', videoId: 'URDEDlmTVH8' }]} />);
+    expect(await screen.findByText('City Council - December 9, 2026')).toBeTruthy();
+    expect(document.querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/URDEDlmTVH8/hqdefault.jpg');
+    expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toContain('youtube.com/oembed');
+  });
+
+  it('falls back to “Watch on YouTube” when oEmbed has no title', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('Not Found', { status: 404 })));
+    render(<LinkCards cards={[{ kind: 'youtube', uri: 'https://youtu.be/URDEDlmTVH8', videoId: 'URDEDlmTVH8' }]} />);
+    expect(await screen.findByText('Watch on YouTube')).toBeTruthy();
   });
 
   it('renders a stored Bluesky card with its thumbnail', () => {

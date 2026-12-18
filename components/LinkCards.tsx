@@ -1,7 +1,9 @@
 'use client';
 
-import type { ExternalLinkCard, LinkCard, TmmisLinkCard } from '@/lib/linkCards';
+import type { ExternalLinkCard, LinkCard, TmmisLinkCard, YoutubeLinkCard } from '@/lib/linkCards';
+import { youtubeThumbnailUrl } from '@/lib/linkCards';
 import { useTmmisTitle } from '@/lib/tmmisTitles';
+import { useYoutubeTitle } from '@/lib/youtubeTitles';
 
 const CARD_CLASSNAME =
   'flex gap-3 border border-border rounded-lg p-2.5 hover:border-chw-secondary transition-colors bg-bg-secondary';
@@ -25,6 +27,26 @@ function ExternalCard({ card }: { card: ExternalLinkCard }) {
             {card.description}
           </span>
         )}
+      </span>
+    </a>
+  );
+}
+
+function YoutubeCard({ card }: { card: YoutubeLinkCard }) {
+  const title = useYoutubeTitle(card.videoId);
+  return (
+    <a href={card.uri} target="_blank" rel="noopener noreferrer" className={CARD_CLASSNAME}>
+      <span className="shrink-0 w-[72px] h-[72px] rounded-md overflow-hidden bg-paper">
+        <img src={youtubeThumbnailUrl(card.videoId)} alt="" loading="lazy" className="block w-full h-full object-cover" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={`block ${EYEBROW_CLASSNAME}`}>youtube.com</span>
+        {/* Height reserved for the title, as on agenda item cards. */}
+        <span className={`block min-h-10 ${TITLE_CLASSNAME}`}>
+          {title === null ? (
+            <span className="font-normal text-chw-secondary">Watch on YouTube</span>
+          ) : title}
+        </span>
       </span>
     </a>
   );
@@ -64,11 +86,13 @@ export default function LinkCards({ cards }: { cards: LinkCard[] }) {
   if (cards.length === 0) return null;
   return (
     <div className="mt-3 flex flex-col gap-2">
-      {cards.map(card =>
-        card.kind === 'tmmis'
-          ? <TmmisCard key={`tmmis-${card.itemId}`} card={card} />
-          : <ExternalCard key={`ext-${card.uri}`} card={card} />,
-      )}
+      {cards.map(card => {
+        switch (card.kind) {
+          case 'tmmis': return <TmmisCard key={`tmmis-${card.itemId}`} card={card} />;
+          case 'youtube': return <YoutubeCard key={`yt-${card.videoId}`} card={card} />;
+          default: return <ExternalCard key={`ext-${card.uri}`} card={card} />;
+        }
+      })}
     </div>
   );
 }

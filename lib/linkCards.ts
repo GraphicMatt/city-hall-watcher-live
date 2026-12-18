@@ -1,12 +1,16 @@
 import type { BlueskyPost, BlueskyFacetLink } from './bluesky';
+import { extractYoutubeVideoId } from './bluesky';
 
-// Card-style previews for links in a post. Two sources, neither of which
-// fetches anything while a reader is on the page:
+// Card-style previews for links in a post:
 //   - `external`: the link card Bluesky's composer already attached to the
 //     post (app.bsky.embed.external), with its title, description and thumb.
-//   - `tmmis`: a City of Toronto agenda item, titled from the committed vote
-//     files. Bluesky's own cards for these are blank or just "Agenda Item
-//     History 2026.CC40.1", and TMMIS refuses most automated requests.
+//   - `youtube`: a YouTube card Bluesky saved without a title, which happens
+//     when YouTube turns Bluesky's card fetcher away (often for livestreams).
+//     The thumbnail URL follows from the video ID; the title comes from
+//     YouTube's oEmbed endpoint, in the reader's browser.
+//   - `tmmis`: a City of Toronto agenda item, titled by /api/tmmis-items.
+//     Bluesky's own cards for these are blank or just "Agenda Item History
+//     2026.CC40.1", and TMMIS refuses most automated requests.
 
 export interface ExternalLinkCard {
   kind: 'external';
@@ -23,7 +27,17 @@ export interface TmmisLinkCard {
   itemId: string; // e.g. "2026.CC40.1"
 }
 
-export type LinkCard = ExternalLinkCard | TmmisLinkCard;
+export interface YoutubeLinkCard {
+  kind: 'youtube';
+  uri: string;
+  videoId: string;
+}
+
+export type LinkCard = ExternalLinkCard | YoutubeLinkCard | TmmisLinkCard;
+
+export function youtubeThumbnailUrl(videoId: string): string {
+  return `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+}
 
 // Posts rarely link more than one or two agenda items; past that the cards
 // would crowd out the post itself.
@@ -122,7 +136,12 @@ export function getLinkCards(post: BlueskyPost): LinkCard[] {
   const external = getExternalEmbed(post);
   // Bluesky's card for an agenda item is replaced by our own TMMIS card below,
   // and a card with no title (the fetcher was blocked) would only repeat the URL.
-  if (external && !parseTmmisItemId(external.uri) && external.title?.trim()) {
+  const youtubeId = external && !external.title?.trim() && /(^|\.)(youtube\.com|youtu\.be)$/.test(domainOf(external.uri))
+    ? extractYoutubeVideoId(external.uri)
+    : null;
+  if (external && youtubeId) {
+    cards.push({ kind: 'youtube', uri: external.uri, videoId: youtubeId });
+  } else if (external && !parseTmmisItemId(external.uri) && external.title?.trim()) {
     cards.push({
       kind: 'external',
       uri: external.uri,
